@@ -41,6 +41,7 @@
 #include "base/path.h"
 #include "base/profile.h"
 #include "base/preferences.h"
+#include "harmonaitheme.h"
 #include "uithemecommon.h"
 
 #ifdef Q_OS_WIN
@@ -129,6 +130,19 @@ UIThemeManager::UIThemeManager()
         applyPalette();
         applyStyleSheet();
     }
+    else
+    {
+        applyHarmonAITheme();
+    }
+}
+
+void UIThemeManager::applyHarmonAITheme() const
+{
+    // Built-in HarmonAI dark theme (used unless the user selects a custom theme).
+    if (QApplication::style()->name().compare(u"fusion", Qt::CaseInsensitive) != 0)
+        QApplication::setStyle(u"Fusion"_s);
+    qApp->setPalette(HarmonAITheme::palette());
+    qApp->setStyleSheet(QString::fromUtf8(HarmonAITheme::styleSheet()));
 }
 
 UIThemeManager *UIThemeManager::instance()
@@ -192,6 +206,8 @@ void UIThemeManager::onColorSchemeChanged()
 
     // workaround to refresh styled controls once color scheme is changed
     QApplication::setStyle(QApplication::style()->name());
+    if (!m_useCustomTheme)
+        applyHarmonAITheme();
 }
 
 QIcon UIThemeManager::getIcon(const QString &iconId, [[maybe_unused]] const QString &fallback, const ColorMode colorMode) const

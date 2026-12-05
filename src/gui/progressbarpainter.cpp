@@ -29,7 +29,10 @@
 
 #include "progressbarpainter.h"
 
+#include <QApplication>
+#include <QLinearGradient>
 #include <QPainter>
+#include <QStyle>
 #include <QPalette>
 #include <QStyleOptionProgressBar>
 #include <QStyleOptionViewItem>
@@ -56,35 +59,51 @@ ProgressBarPainter::ProgressBarPainter(QObject *parent)
 
 void ProgressBarPainter::paint(QPainter *painter, const QStyleOptionViewItem &option, const QString &text, const int progress, const QColor &color) const
 {
-    QStyleOptionProgressBar styleOption;
-    styleOption.initFrom(&m_dummyProgressBar);
-    // QStyleOptionProgressBar fields
-    styleOption.maximum = 100;
-    styleOption.minimum = 0;
-    styleOption.progress = progress;
-    styleOption.text = text;
-    styleOption.textVisible = true;
-    // QStyleOption fields
-    styleOption.rect = option.rect.adjusted(0, 1, 0, -1);
-    // Qt 6 requires QStyle::State_Horizontal to be set for correctly drawing horizontal progress bar
-    styleOption.state = option.state | QStyle::State_Horizontal;
-
+    Q_UNUSED(text);
     const bool isEnabled = option.state.testFlag(QStyle::State_Enabled);
-    styleOption.palette.setCurrentColorGroup(isEnabled ? QPalette::Active : QPalette::Disabled);
-
-    if (color.isValid())
-    {
-        styleOption.palette.setColor(QPalette::Highlight, color);
-    }
-    else if (m_chunkColor.isValid())
-    {
-        styleOption.palette.setColor(QPalette::Highlight, m_chunkColor);
-    }
+    const QStyle *itemStyle = option.widget ? option.widget->style() : QApplication::style();
 
     painter->save();
-    const QStyle *style = m_dummyProgressBar.style();
-    style->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, painter, option.widget);
-    style->drawControl(QStyle::CE_ProgressBar, &styleOption, painter, &m_dummyProgressBar);
+    itemStyle->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, painter, option.widget);
+
+    const QRectF track = QRectF(option.rect.adjusted(4, 4, -4, -4));
+    if (track.width() > 4 && track.height() > 4)
+    {
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        const qreal radius = track.height() / 2;
+
+        // track
+        painter->setPen(QPen(QColor(0x22, 0x38, 0x6f), 1));
+        painter->setBrush(QColor(0x0a, 0x13, 0x30));
+        painter->drawRoundedRect(track, radius, radius);
+
+        // fill with navy to electric blue gradient
+        const QColor base = color.isValid() ? color : (m_chunkColor.isValid() ? m_chunkColor : QColor(0x2d, 0x9c, 0xff));
+        const qreal fillWidth = track.width() * qBound(0, progress, 100) / 100.0;
+        if (fillWidth > 1)
+        {
+            const QRectF fillRect(track.left(), track.top(), qMax(fillWidth, track.height()), track.height());
+            QLinearGradient grad(fillRect.topLeft(), fillRect.topRight());
+            grad.setColorAt(0.0, base.darker(220));
+            grad.setColorAt(0.65, base);
+            grad.setColorAt(1.0, base.lighter(150));
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(isEnabled ? QBrush(grad) : QBrush(QColor(0x3a, 0x48, 0x70)));
+            painter->drawRoundedRect(fillRect, radius, radius);
+
+            // glossy highlight on the upper half
+            QRectF gloss = fillRect.adjusted(radius / 2, 1, -radius / 2, -fillRect.height() / 2);
+            painter->setBrush(QColor(255, 255, 255, 38));
+            painter->drawRoundedRect(gloss, gloss.height() / 2, gloss.height() / 2);
+        }
+
+        // percentage text
+        QFont font = painter->font();
+        font.setBold(true);
+        painter->setFont(font);
+        painter->setPen(QColor(0xea, 0xf1, 0xff));
+        painter->drawText(track, Qt::AlignCenter, QString::number(progress) + u'%');
+    }
     painter->restore();
 }
 

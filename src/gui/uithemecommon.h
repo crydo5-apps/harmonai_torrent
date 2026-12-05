@@ -63,12 +63,12 @@ inline QHash<QString, UIThemeColor> defaultUIThemeColors()
         {u"RSS.ReadArticle"_s, {{}, {}}},
         {u"RSS.UnreadArticle"_s, {{}, {}}},
 
-        {u"TransferList.Downloading"_s, {Color::Primer::Light::successFg, Color::Primer::Dark::successFg}},
+        {u"TransferList.Downloading"_s, {Color::Primer::Light::successFg, QColor(0x4cc3ff)}},
         {u"TransferList.StalledDownloading"_s, {Color::Primer::Light::successEmphasis, Color::Primer::Dark::successEmphasis}},
         {u"TransferList.DownloadingMetadata"_s, {Color::Primer::Light::successFg, Color::Primer::Dark::successFg}},
         {u"TransferList.ForcedDownloadingMetadata"_s, {Color::Primer::Light::successFg, Color::Primer::Dark::successFg}},
         {u"TransferList.ForcedDownloading"_s, {Color::Primer::Light::successFg, Color::Primer::Dark::successFg}},
-        {u"TransferList.Uploading"_s, {Color::Primer::Light::accentFg, Color::Primer::Dark::accentFg}},
+        {u"TransferList.Uploading"_s, {Color::Primer::Light::accentFg, QColor(0xb8c7e6)}},
         {u"TransferList.StalledUploading"_s, {Color::Primer::Light::accentEmphasis, Color::Primer::Dark::accentEmphasis}},
         {u"TransferList.ForcedUploading"_s, {Color::Primer::Light::accentFg, Color::Primer::Dark::accentFg}},
         {u"TransferList.QueuedDownloading"_s, {Color::Primer::Light::scaleYellow6, Color::Primer::Dark::scaleYellow6}},
@@ -87,7 +87,7 @@ inline QHash<QString, UIThemeColor> defaultUIThemeColors()
         {u"PiecesBar.PartialPiece"_s, {{}, {}}},
         {u"PiecesBar.MissingPiece"_s, {{}, {}}},
 
-        {u"ProgressBar"_s, {{}, {}}}
+        {u"ProgressBar"_s, {{}, QColor(0x2d9cff)}}
     };
 }
 

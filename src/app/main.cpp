@@ -51,10 +51,12 @@
 
 #ifndef DISABLE_GUI
 // GUI-only includes
+#include <QColor>
 #include <QFont>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPen>
+#include <QPropertyAnimation>
 #include <QSplashScreen>
 #include <QTimer>
 
@@ -142,13 +144,26 @@ namespace
     {
         QPixmap splashImg(u":/icons/splash.png"_s);
         QPainter painter(&splashImg);
+        painter.setRenderHint(QPainter::TextAntialiasing, true);
         const auto version = QStringLiteral(QBT_VERSION);
-        painter.setPen(QPen(Qt::white));
-        painter.setFont(QFont(u"Arial"_s, 22, QFont::Black));
-        painter.drawText(224 - painter.fontMetrics().horizontalAdvance(version), 270, version);
+        painter.setPen(QPen(QColor(0x87, 0x98, 0xbd)));
+        painter.setFont(QFont(u"Segoe UI"_s, 11));
+        painter.drawText(splashImg.width() - 24 - painter.fontMetrics().horizontalAdvance(version),
+                splashImg.height() - 18, version);
+        painter.end();
         QSplashScreen *splash = new QSplashScreen(splashImg);
+        splash->setWindowOpacity(0.0);
         splash->show();
-        QTimer::singleShot(1500ms, Qt::CoarseTimer, splash, &QObject::deleteLater);
+
+        // short fade in, hold, fade out
+        auto *fade = new QPropertyAnimation(splash, "windowOpacity", splash);
+        fade->setDuration(1900);
+        fade->setKeyValueAt(0.0, 0.0);
+        fade->setKeyValueAt(0.15, 1.0);
+        fade->setKeyValueAt(0.78, 1.0);
+        fade->setKeyValueAt(1.0, 0.0);
+        QObject::connect(fade, &QAbstractAnimation::finished, splash, &QObject::deleteLater);
+        fade->start();
         qApp->processEvents();
     }
 #endif  // DISABLE_GUI
