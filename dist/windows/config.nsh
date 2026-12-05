@@ -104,7 +104,7 @@ ${VersionCompleteXXXX} ${QBT_VERSION} VERSION_4_PART
 VIProductVersion "${VERSION_4_PART}"
 
 ; The default installation directory.
-InstallDir $PROGRAMFILES64\HarmonAI Torrent
+InstallDir "$PROGRAMFILES64\HarmonAI Torrent"
 
 ; Registry key to check for directory (so if you install again, it will
 ; overwrite the old one automatically)
