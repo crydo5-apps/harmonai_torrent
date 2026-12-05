@@ -144,12 +144,12 @@
     <div id="leftRssDownloaderColumn">
         <div id="topMenuBar">
             <b id="rulesTableDesc">QBT_TR_HTML(Download Rules)QBT_TR[CONTEXT=AutomatedRssDownloader]</b>
-            <button type="button" id="newRuleButton" aria-label="QBT_TR_HTML(Add rule)QBT_TR[CONTEXT=AutomatedRssDownloader]" class="imageButton" onclick="qBittorrent.RssDownloader.addRule()"></button>
-            <button type="button" id="deleteRuleButton" aria-label="QBT_TR_HTML(Remove rule)QBT_TR[CONTEXT=AutomatedRssDownloader]" class="imageButton" onclick="qBittorrent.RssDownloader.removeSelectedRule()"></button>
+            <button type="button" id="newRuleButton" aria-label="QBT_TR_HTML(Add rule)QBT_TR[CONTEXT=AutomatedRssDownloader]" class="imageButton" onclick="HarmonAI Torrent.RssDownloader.addRule()"></button>
+            <button type="button" id="deleteRuleButton" aria-label="QBT_TR_HTML(Remove rule)QBT_TR[CONTEXT=AutomatedRssDownloader]" class="imageButton" onclick="HarmonAI Torrent.RssDownloader.removeSelectedRule()"></button>
         </div>
         <div id="rulesFileButtons">
-            <button type="button" onclick="qBittorrent.RssDownloader.exportRules()">QBT_TR_HTML(Export)QBT_TR[CONTEXT=AutomatedRssDownloader]</button>
-            <button type="button" onclick="qBittorrent.RssDownloader.importRules()">QBT_TR_HTML(Import)QBT_TR[CONTEXT=AutomatedRssDownloader]</button>
+            <button type="button" onclick="HarmonAI Torrent.RssDownloader.exportRules()">QBT_TR_HTML(Export)QBT_TR[CONTEXT=AutomatedRssDownloader]</button>
+            <button type="button" onclick="HarmonAI Torrent.RssDownloader.importRules()">QBT_TR_HTML(Import)QBT_TR[CONTEXT=AutomatedRssDownloader]</button>
             <input type="file" id="rssRulesFileInput" accept=".json" hidden>
         </div>
         <div id="rulesTable">
@@ -173,7 +173,7 @@
         <fieldset class="settings" id="ruleSettings">
             <legend>QBT_TR_HTML(Rule Definition)QBT_TR[CONTEXT=AutomatedRssDownloader]</legend>
             <div class="formRow">
-                <input disabled type="checkbox" id="useRegEx" onclick="qBittorrent.RssDownloader.setElementTitles()">
+                <input disabled type="checkbox" id="useRegEx" onclick="HarmonAI Torrent.RssDownloader.setElementTitles()">
                 <label for="useRegEx">QBT_TR_HTML(Use Regular Expressions)QBT_TR[CONTEXT=AutomatedRssDownloader]</label>
             </div>
             <table class="fullWidth">
@@ -313,7 +313,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 </div>
             </div>
         </fieldset>
-        <button disabled type="button" id="saveButton" onclick="qBittorrent.RssDownloader.saveSettings()">
+        <button disabled type="button" id="saveButton" onclick="HarmonAI Torrent.RssDownloader.saveSettings()">
             QBT_TR_HTML(Save)QBT_TR[CONTEXT=HttpServer]
         </button>
     </div>
@@ -347,8 +347,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 <script>
     "use strict";
 
-    window.qBittorrent ??= {};
-    window.qBittorrent.RssDownloader ??= (() => {
+    window.HarmonAI Torrent ??= {};
+    window.HarmonAI Torrent.RssDownloader ??= (() => {
         const exports = () => {
             return {
                 setup: setup,
@@ -368,16 +368,16 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             };
         };
 
-        const rssDownloaderRulesTable = new window.qBittorrent.DynamicTable.RssDownloaderRulesTable();
-        const rssDownloaderFeedSelectionTable = new window.qBittorrent.DynamicTable.RssDownloaderFeedSelectionTable();
-        const rssDownloaderArticlesTable = new window.qBittorrent.DynamicTable.RssDownloaderArticlesTable();
+        const rssDownloaderRulesTable = new window.HarmonAI Torrent.DynamicTable.RssDownloaderRulesTable();
+        const rssDownloaderFeedSelectionTable = new window.HarmonAI Torrent.DynamicTable.RssDownloaderFeedSelectionTable();
+        const rssDownloaderArticlesTable = new window.HarmonAI Torrent.DynamicTable.RssDownloaderArticlesTable();
 
         let rulesList = {};
         let feedList = [];
 
         const exportRules = () => {
             const url = new URL("api/v2/rss/exportRules", window.location);
-            window.qBittorrent.Misc.downloadFile(url, "rss-downloader-rules.json");
+            window.HarmonAI Torrent.Misc.downloadFile(url, "rss-downloader-rules.json");
         };
 
         const importRules = () => {
@@ -406,7 +406,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         });
 
         const setup = () => {
-            const pref = window.parent.qBittorrent.Cache.preferences.get();
+            const pref = window.parent.HarmonAI Torrent.Cache.preferences.get();
 
             if (!pref.rss_auto_downloading_enabled)
                 document.getElementById("rssDownloaderDisabled").classList.remove("invisible");
@@ -437,7 +437,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("rssDownloaderFeedsTable").style.height = `calc(100% - ${outsideTableHeight}px)`;
             }
 
-            const rssDownloaderRuleContextMenu = new window.qBittorrent.ContextMenu.RssDownloaderRuleContextMenu({
+            const rssDownloaderRuleContextMenu = new window.HarmonAI Torrent.ContextMenu.RssDownloaderRuleContextMenu({
                 targets: "",
                 menu: "rssDownloaderRuleMenu",
                 actions: {
@@ -580,7 +580,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
-                width: window.qBittorrent.Dialog.limitWidthToViewport(350),
+                width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(350),
                 height: 100
             });
         };
@@ -595,14 +595,14 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
-                width: window.qBittorrent.Dialog.limitWidthToViewport(350),
+                width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(350),
                 height: 100
             });
         };
 
         const cloneRule = (rule) => {
             new MochaUI.Modal({
-                ...window.qBittorrent.Dialog.baseModalOptions,
+                ...window.HarmonAI Torrent.Dialog.baseModalOptions,
                 id: "rssCloneRuleDialog",
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR_JS(Rule cloning)QBT_TR[CONTEXT=AutomatedRssDownloader]",
@@ -636,7 +636,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
-                width: window.qBittorrent.Dialog.limitWidthToViewport(360),
+                width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(360),
                 height: 90
             });
         };
@@ -652,7 +652,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
-                width: window.qBittorrent.Dialog.limitWidthToViewport(350),
+                width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(350),
                 height: 85
             });
         };
@@ -902,7 +902,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 
         return exports();
     })();
-    Object.freeze(window.qBittorrent.RssDownloader);
+    Object.freeze(window.HarmonAI Torrent.RssDownloader);
 
-    window.qBittorrent.RssDownloader.setup();
+    window.HarmonAI Torrent.RssDownloader.setup();
 </script>

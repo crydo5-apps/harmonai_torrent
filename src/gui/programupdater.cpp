@@ -69,9 +69,13 @@ namespace
 
 void ProgramUpdater::checkForUpdates()
 {
+    // HarmonAI fork: update checker disabled. It must not point users at
+    // upstream qBittorrent releases; re-enable with a HarmonAI update feed.
+    return;
+
     // Don't change this User-Agent. In case our updater goes haywire,
     // the filehost can identify it and contact us.
-    const auto USER_AGENT = QStringLiteral("qBittorrent/" QBT_VERSION_2 " ProgramUpdater (www.qbittorrent.org)");
+    const auto USER_AGENT = QStringLiteral("HarmonAI Torrent/" QBT_VERSION_2 " ProgramUpdater (www.qbittorrent.org)");
     const auto QBT_MAIN_URL = u"https://www.qbittorrent.org/versions.json"_s;
     const auto QBT_BACKUP_URL = u"https://qbittorrent.github.io/qBittorrent-website/versions.json"_s;
 

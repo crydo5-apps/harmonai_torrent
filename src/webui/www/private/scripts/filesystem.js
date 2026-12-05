@@ -30,8 +30,8 @@
 
 // This file is the JavaScript implementation of base/utils/fs.cpp
 
-window.qBittorrent ??= {};
-window.qBittorrent.Filesystem ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Filesystem ??= (() => {
     const exports = () => {
         return {
             PathSeparator: PathSeparator,
@@ -48,7 +48,7 @@ window.qBittorrent.Filesystem ??= (() => {
      * The native path separator used on the server
      */
     const getServerPathSeparator = () => {
-        return (window.qBittorrent?.Cache?.buildInfo.get().platform === "windows")
+        return (window.HarmonAI Torrent?.Cache?.buildInfo.get().platform === "windows")
             ? "\\" : PathSeparator;
     };
 
@@ -78,4 +78,4 @@ window.qBittorrent.Filesystem ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Filesystem);
+Object.freeze(window.HarmonAI Torrent.Filesystem);

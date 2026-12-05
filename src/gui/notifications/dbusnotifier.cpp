@@ -60,7 +60,7 @@ void DBusNotifier::showMessage(const QString &title, const QString &message, con
     // Assign "default" action to notification to make it clickable
     const QStringList actions {u"default"_s, {}};
     const QVariantMap hints {{u"desktop-entry"_s, u"org.qbittorrent.qBittorrent"_s}};
-    const QDBusPendingReply<uint> reply = m_notificationsInterface->notify(u"qBittorrent"_s, 0
+    const QDBusPendingReply<uint> reply = m_notificationsInterface->notify(u"HarmonAI Torrent"_s, 0
             , u"qbittorrent"_s, title, message, actions, hints, timeout);
     auto *watcher = new QDBusPendingCallWatcher(reply, this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *self)
@@ -78,7 +78,7 @@ void DBusNotifier::showMessage(const QString &title, const QString &message, con
 
 void DBusNotifier::onActionInvoked(const uint messageID, [[maybe_unused]] const QString &action)
 {
-    // Check whether the notification is sent by qBittorrent
+    // Check whether the notification is sent by HarmonAI Torrent
     // to avoid reacting to unrelated notifications
     if (m_activeMessages.contains(messageID))
         emit messageClicked();

@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.ProgressBar ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.ProgressBar ??= (() => {
     const exports = () => {
         return {
             ProgressBar: ProgressBar
@@ -102,7 +102,7 @@ window.qBittorrent.ProgressBar ??= (() => {
                 value = 0;
             this.#value = Math.min(Math.max(value, 0), 100);
 
-            const displayedValue = `${window.qBittorrent.Misc.toFixedPointString(this.#value, 1)}%`;
+            const displayedValue = `${window.HarmonAI Torrent.Misc.toFixedPointString(this.#value, 1)}%`;
             this.#dark.textContent = displayedValue;
             this.#light.textContent = displayedValue;
 
@@ -115,4 +115,4 @@ window.qBittorrent.ProgressBar ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.ProgressBar);
+Object.freeze(window.HarmonAI Torrent.ProgressBar);

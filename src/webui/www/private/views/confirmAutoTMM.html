@@ -24,7 +24,7 @@
 
         confirmText.textContent = "QBT_TR_JS(Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.)QBT_TR[CONTEXT=confirmAutoTMMDialog]";
 
-        cancelButton.addEventListener("click", (e) => { window.qBittorrent.Client.closeWindow(windowEl); });
+        cancelButton.addEventListener("click", (e) => { window.HarmonAI Torrent.Client.closeWindow(windowEl); });
         confirmButton.addEventListener("click", (e) => {
             fetch("api/v2/torrents/setAutoManagement", {
                     method: "POST",
@@ -40,7 +40,7 @@
                     }
 
                     updateMainData();
-                    window.qBittorrent.Client.closeWindow(windowEl);
+                    window.HarmonAI Torrent.Client.closeWindow(windowEl);
                 });
         });
 
@@ -53,7 +53,7 @@
                     confirmButton.click();
                     break;
                 case "Escape":
-                    window.qBittorrent.Client.closeWindow(windowEl);
+                    window.HarmonAI Torrent.Client.closeWindow(windowEl);
                     break;
             }
         });

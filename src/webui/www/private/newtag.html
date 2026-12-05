@@ -20,13 +20,13 @@
                         break;
                     case "Escape":
                         event.preventDefault();
-                        window.parent.qBittorrent.Client.closeFrameWindow(window);
+                        window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                         break;
                 }
             });
 
             const searchParams = new URLSearchParams(window.location.search);
-            const uriAction = window.qBittorrent.Misc.safeTrim(searchParams.get("action"));
+            const uriAction = window.HarmonAI Torrent.Misc.safeTrim(searchParams.get("action"));
 
             if (uriAction === "create")
                 document.getElementById("legendText").textContent = "QBT_TR_JS(Tag:)QBT_TR[CONTEXT=TagFilterWidget]";
@@ -51,7 +51,7 @@
 
                 switch (uriAction) {
                     case "set": {
-                        const uriHashes = window.qBittorrent.Misc.safeTrim(searchParams.get("hashes"));
+                        const uriHashes = window.HarmonAI Torrent.Misc.safeTrim(searchParams.get("hashes"));
                         if ((uriHashes === null) || (uriHashes.length <= 0))
                             return;
 
@@ -66,7 +66,7 @@
                                 if (!response.ok)
                                     return;
 
-                                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                                window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                             });
                         break;
                     }
@@ -85,7 +85,7 @@
                                 if (!response.ok)
                                     return;
 
-                                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                                window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                             });
                         break;
                 }

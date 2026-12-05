@@ -1,7 +1,7 @@
 Var uninstallerPath
 
 Section "-hidden"
-    ;Search if qBittorrent is already installed.
+    ;Search if HarmonAI Torrent is already installed.
     FindFirst $0 $1 "$uninstallerPath\uninst.exe"
     FindClose $0
     StrCmp $1 "" done
@@ -16,32 +16,32 @@ Section "-hidden"
 SectionEnd
 
 
-Section $(inst_qbt_req) ;"qBittorrent (required)"
+Section $(inst_qbt_req) ;"HarmonAI Torrent (required)"
     SectionIn RO
 
     ; Set output path to the installation directory.
     SetOutPath $INSTDIR
     ; Put files there
-    File "${QBT_DIST_DIR}\qbittorrent.exe"
+    File "${QBT_DIST_DIR}\harmonai-torrent.exe"
     File "qt.conf"
-    File /nonfatal /r /x "${QBT_DIST_DIR}\qbittorrent.exe" "${QBT_DIST_DIR}\*.*"
+    File /nonfatal /r /x "${QBT_DIST_DIR}\harmonai-torrent.exe" "${QBT_DIST_DIR}\*.*"
 
     ; Write the installation path into the registry
-    WriteRegStr HKLM "Software\qBittorrent" "InstallLocation" "$INSTDIR"
+    WriteRegStr HKLM "Software\HarmonAITorrent" "InstallLocation" "$INSTDIR"
 
-    ; Register qBittorrent as possible default program for .torrent files and magnet links
-    WriteRegStr HKLM "Software\qBittorrent\Capabilities" "ApplicationDescription" "A BitTorrent client in Qt"
-    WriteRegStr HKLM "Software\qBittorrent\Capabilities" "ApplicationName" "qBittorrent"
-    WriteRegStr HKLM "Software\qBittorrent\Capabilities\FileAssociations" ".torrent" "qBittorrent.File.Torrent"
-    WriteRegStr HKLM "Software\qBittorrent\Capabilities\UrlAssociations" "magnet" "qBittorrent.Url.Magnet"
-    WriteRegStr HKLM "Software\RegisteredApplications" "qBittorrent" "Software\qBittorrent\Capabilities"
-    ; Register qBittorrent ProgIDs
-    WriteRegStr HKLM "Software\Classes\qBittorrent.File.Torrent" "" "Torrent File"
-    WriteRegStr HKLM "Software\Classes\qBittorrent.File.Torrent\DefaultIcon" "" '"$INSTDIR\qbittorrent.exe",1'
-    WriteRegStr HKLM "Software\Classes\qBittorrent.File.Torrent\shell\open\command" "" '"$INSTDIR\qbittorrent.exe" "%1"'
-    WriteRegStr HKLM "Software\Classes\qBittorrent.Url.Magnet" "" "Magnet URI"
-    WriteRegStr HKLM "Software\Classes\qBittorrent.Url.Magnet\DefaultIcon" "" '"$INSTDIR\qbittorrent.exe",1'
-    WriteRegStr HKLM "Software\Classes\qBittorrent.Url.Magnet\shell\open\command" "" '"$INSTDIR\qbittorrent.exe" "%1"'
+    ; Register HarmonAI Torrent as possible default program for .torrent files and magnet links
+    WriteRegStr HKLM "Software\HarmonAITorrent\Capabilities" "ApplicationDescription" "A BitTorrent client in Qt"
+    WriteRegStr HKLM "Software\HarmonAITorrent\Capabilities" "ApplicationName" "HarmonAITorrent"
+    WriteRegStr HKLM "Software\HarmonAITorrent\Capabilities\FileAssociations" ".torrent" "HarmonAITorrent.File.Torrent"
+    WriteRegStr HKLM "Software\HarmonAITorrent\Capabilities\UrlAssociations" "magnet" "HarmonAITorrent.Url.Magnet"
+    WriteRegStr HKLM "Software\RegisteredApplications" "HarmonAITorrent" "Software\HarmonAITorrent\Capabilities"
+    ; Register HarmonAI Torrent ProgIDs
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.File.Torrent" "" "Torrent File"
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.File.Torrent\DefaultIcon" "" '"$INSTDIR\harmonai-torrent.exe",1'
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.File.Torrent\shell\open\command" "" '"$INSTDIR\harmonai-torrent.exe" "%1"'
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.Url.Magnet" "" "Magnet URI"
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.Url.Magnet\DefaultIcon" "" '"$INSTDIR\harmonai-torrent.exe",1'
+    WriteRegStr HKLM "Software\Classes\HarmonAITorrent.Url.Magnet\shell\open\command" "" '"$INSTDIR\harmonai-torrent.exe" "%1"'
 
     WriteRegStr HKLM "Software\Classes\.torrent" "Content Type" "application/x-bittorrent"
     WriteRegStr HKLM "Software\Classes\magnet" "" "URL:Magnet URI"
@@ -51,42 +51,42 @@ Section $(inst_qbt_req) ;"qBittorrent (required)"
     System::Call 'shell32::SHChangeNotify(i ${SHCNE_ASSOCCHANGED}, i ${SHCNF_IDLIST}, p 0, p 0)'
 
     ; Write the uninstall keys for Windows
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "DisplayName" "qBittorrent"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "UninstallString" '"$INSTDIR\uninst.exe"'
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "DisplayIcon" '"$INSTDIR\qbittorrent.exe",0'
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "Publisher" "The qBittorrent project"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "URLInfoAbout" "https://www.qbittorrent.org"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "DisplayVersion" "${QBT_VERSION}"
-    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "NoModify" 1
-    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "NoRepair" 1
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "DisplayName" "HarmonAITorrent"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "UninstallString" '"$INSTDIR\uninst.exe"'
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "DisplayIcon" '"$INSTDIR\harmonai-torrent.exe",0'
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "Publisher" "The HarmonAITorrent project"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "URLInfoAbout" "https://www.qbittorrent.org"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "DisplayVersion" "${QBT_VERSION}"
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "NoModify" 1
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "NoRepair" 1
     WriteUninstaller "uninst.exe"
     ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
     IntFmt $0 "0x%08X" $0
-    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent" "EstimatedSize" "$0"
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\HarmonAITorrent" "EstimatedSize" "$0"
 SectionEnd
 
 ; Optional section (can be disabled by the user)
 Section /o $(inst_desktop) ;"Create Desktop Shortcut"
-    CreateShortCut "$DESKTOP\qBittorrent.lnk" "$INSTDIR\qbittorrent.exe"
+    CreateShortCut "$DESKTOP\HarmonAI Torrent.lnk" "$INSTDIR\harmonai-torrent.exe"
 SectionEnd
 
 Section $(inst_startmenu) ;"Create Start Menu Shortcut"
-    CreateDirectory "$SMPROGRAMS\qBittorrent"
-    CreateShortCut "$SMPROGRAMS\qBittorrent\qBittorrent.lnk" "$INSTDIR\qbittorrent.exe"
-    CreateShortCut "$SMPROGRAMS\qBittorrent\$(inst_uninstall_link_description).lnk" "$INSTDIR\uninst.exe"
+    CreateDirectory "$SMPROGRAMS\HarmonAI Torrent"
+    CreateShortCut "$SMPROGRAMS\HarmonAI Torrent\HarmonAI Torrent.lnk" "$INSTDIR\harmonai-torrent.exe"
+    CreateShortCut "$SMPROGRAMS\HarmonAI Torrent\$(inst_uninstall_link_description).lnk" "$INSTDIR\uninst.exe"
 SectionEnd
 
-Section /o $(inst_startup) ;"Start qBittorrent on Windows startup"
+Section /o $(inst_startup) ;"Start HarmonAI Torrent on Windows startup"
     !insertmacro UAC_AsUser_Call Function inst_startup_user ${UAC_SYNCREGISTERS}|${UAC_SYNCOUTDIR}|${UAC_SYNCINSTDIR}
 SectionEnd
 
 Function inst_startup_user
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "qBittorrent" '"$INSTDIR\qbittorrent.exe"'
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "HarmonAITorrent" '"$INSTDIR\harmonai-torrent.exe"'
 FunctionEnd
 
 Section $(inst_firewall)
     DetailPrint $(inst_firewallinfo)
-    nsisFirewallW::AddAuthorizedApplication "$INSTDIR\qbittorrent.exe" "qBittorrent"
+    nsisFirewallW::AddAuthorizedApplication "$INSTDIR\harmonai-torrent.exe" "HarmonAI Torrent"
 SectionEnd
 
 Section $(inst_pathlimit) ;"Disable Windows path length limit (260 character MAX_PATH limitation, requires Windows 10 1607 or later)"
@@ -121,7 +121,7 @@ Function .onInit
         Abort
     ${EndIf}
 
-    ;Search if qBittorrent is already installed.
+    ;Search if HarmonAI Torrent is already installed.
     FindFirst $0 $1 "$INSTDIR\uninst.exe"
     FindClose $0
     StrCmp $1 "" done
@@ -138,7 +138,7 @@ FunctionEnd
 
 Function check_instance
     check:
-    FindProcDLL::FindProc "qbittorrent.exe"
+    FindProcDLL::FindProc "harmonai-torrent.exe"
     StrCmp $R0 "0" notFound
     StrCmp $R0 "1" 0 otherError
 
@@ -155,7 +155,7 @@ Function check_instance
 FunctionEnd
 
 Function PageFinishRun
-    !insertmacro UAC_AsUser_ExecShell "" "$INSTDIR\qbittorrent.exe" "" "" ""
+    !insertmacro UAC_AsUser_ExecShell "" "$INSTDIR\harmonai-torrent.exe" "" "" ""
 FunctionEnd
 
 Function .onInstSuccess

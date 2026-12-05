@@ -23,8 +23,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.AddTorrent ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.AddTorrent ??= (() => {
     const exports = () => {
         return {
             changeCategorySelect: changeCategorySelect,
@@ -49,12 +49,12 @@ window.qBittorrent.AddTorrent ??= (() => {
     let sharedMode = false;
     let urlEntries = [];
 
-    const clientData = window.parent.qBittorrent.ClientData;
+    const clientData = window.parent.HarmonAI Torrent.ClientData;
 
     const getCategories = () => {
         const defaultCategory = clientData.get("add_torrent_default_category") ?? "";
         const categorySelect = document.getElementById("categorySelect");
-        for (const name of window.parent.qBittorrent.Client.categoryMap.keys()) {
+        for (const name of window.parent.HarmonAI Torrent.Client.categoryMap.keys()) {
             const option = document.createElement("option");
             option.value = name;
             option.textContent = name;
@@ -68,7 +68,7 @@ window.qBittorrent.AddTorrent ??= (() => {
 
     const getTags = () => {
         const tagsSelect = document.getElementById("tagsSelect");
-        for (const tag of window.parent.qBittorrent.Client.tagMap.keys()) {
+        for (const tag of window.parent.HarmonAI Torrent.Client.tagMap.keys()) {
             const option = document.createElement("option");
             option.value = tag;
             option.textContent = tag;
@@ -80,14 +80,14 @@ window.qBittorrent.AddTorrent ??= (() => {
             search: false,
             disableSelectAll: true,
             translations: {
-                all: (window.parent.qBittorrent.Client.tagMap.length === 0) ? "" : "QBT_TR_JS(All)QBT_TR[CONTEXT=AddNewTorrentDialog]",
+                all: (window.parent.HarmonAI Torrent.Client.tagMap.length === 0) ? "" : "QBT_TR_JS(All)QBT_TR[CONTEXT=AddNewTorrentDialog]",
             },
             keepInlineStyles: false
         });
     };
 
     const getPreferences = () => {
-        const pref = window.parent.qBittorrent.Cache.preferences.get();
+        const pref = window.parent.HarmonAI Torrent.Cache.preferences.get();
 
         defaultSavePath = pref.save_path;
         defaultTempPath = pref.temp_path;
@@ -121,12 +121,12 @@ window.qBittorrent.AddTorrent ??= (() => {
     };
 
     const categorySavePath = (categoryName) => {
-        const category = window.parent.qBittorrent.Client.categoryMap.get(categoryName);
+        const category = window.parent.HarmonAI Torrent.Client.categoryMap.get(categoryName);
         return (category === undefined) ? defaultSavePath : (category.savePath || `${defaultSavePath}/${categoryName}`);
     };
 
     const categoryDownloadPath = (categoryName) => {
-        const category = window.parent.qBittorrent.Client.categoryMap.get(categoryName);
+        const category = window.parent.HarmonAI Torrent.Client.categoryMap.get(categoryName);
         if (category === undefined)
             return defaultTempPath;
         if (category.downloadPath === false)
@@ -135,7 +135,7 @@ window.qBittorrent.AddTorrent ??= (() => {
     };
 
     const categoryDownloadPathEnabled = (categoryName) => {
-        const category = window.parent.qBittorrent.Client.categoryMap.get(categoryName);
+        const category = window.parent.HarmonAI Torrent.Client.categoryMap.get(categoryName);
         if ((category === undefined) || (category.downloadPath === null))
             return defaultTempPathEnabled;
         return category.downloadPath !== false;
@@ -227,13 +227,13 @@ window.qBittorrent.AddTorrent ??= (() => {
         const el = document.getElementById("diskInfo");
         if (freeSpaceBytes === null)
             return;
-        const free = window.qBittorrent.Misc.friendlyUnit(freeSpaceBytes, false);
+        const free = window.HarmonAI Torrent.Misc.friendlyUnit(freeSpaceBytes, false);
         if (torrentSizeBytes === null) {
             el.textContent = "QBT_TR_JS(%1 free)QBT_TR[CONTEXT=AddNewTorrentDialog]".replace("%1", free);
             el.classList.remove("red");
         }
         else {
-            const size = window.qBittorrent.Misc.friendlyUnit(torrentSizeBytes, false);
+            const size = window.HarmonAI Torrent.Misc.friendlyUnit(torrentSizeBytes, false);
             const fits = torrentSizeBytes <= freeSpaceBytes;
             el.textContent = "QBT_TR_JS(%1 needed · %2 free)QBT_TR[CONTEXT=AddNewTorrentDialog]"
                 .replace("%1", size).replace("%2", free);
@@ -333,7 +333,7 @@ window.qBittorrent.AddTorrent ??= (() => {
             updateDiskInfo();
         }
         if ((metadata.creation_date !== undefined) && (metadata.creation_date > 1))
-            document.getElementById("createdDate").textContent = window.qBittorrent.Misc.formatDate(new Date(metadata.creation_date * 1000));
+            document.getElementById("createdDate").textContent = window.HarmonAI Torrent.Misc.formatDate(new Date(metadata.creation_date * 1000));
         if (metadata.comment !== undefined)
             document.getElementById("comment").textContent = metadata.comment;
 
@@ -342,9 +342,9 @@ window.qBittorrent.AddTorrent ??= (() => {
                 index: index,
                 name: file.path,
                 size: file.length,
-                priority: file.priority ?? window.qBittorrent.FileTree.FilePriority.Normal,
+                priority: file.priority ?? window.HarmonAI Torrent.FileTree.FilePriority.Normal,
             }));
-            window.qBittorrent.TorrentContent.updateData(files);
+            window.HarmonAI Torrent.TorrentContent.updateData(files);
         }
     };
 
@@ -399,7 +399,7 @@ window.qBittorrent.AddTorrent ??= (() => {
         }
 
         Promise.allSettled(requests).then(() => {
-            window.parent.qBittorrent.Client.closeFrameWindow(window);
+            window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
         });
     };
 
@@ -416,7 +416,7 @@ window.qBittorrent.AddTorrent ??= (() => {
         }
 
         if (!sharedMode) {
-            table = window.qBittorrent.TorrentContent.init("addTorrentFilesTableDiv", window.qBittorrent.DynamicTable.AddTorrentFilesTable);
+            table = window.HarmonAI Torrent.TorrentContent.init("addTorrentFilesTableDiv", window.HarmonAI Torrent.DynamicTable.AddTorrentFilesTable);
             if (fetchMetadata)
                 loadMetadata(source, enginesParam[0]);
         }
@@ -425,7 +425,7 @@ window.qBittorrent.AddTorrent ??= (() => {
     window.addEventListener("load", async (event) => {
         // user might load this page directly (via browser magnet handler)
         // so wait for crucial initialization to complete
-        await window.parent.qBittorrent.Client.initializeCaches();
+        await window.parent.HarmonAI Torrent.Client.initializeCaches();
 
         getPreferences();
         getCategories();
@@ -440,4 +440,4 @@ window.qBittorrent.AddTorrent ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.AddTorrent);
+Object.freeze(window.HarmonAI Torrent.AddTorrent);

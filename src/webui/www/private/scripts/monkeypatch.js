@@ -29,8 +29,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.MonkeyPatch ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.MonkeyPatch ??= (() => {
     const exports = () => {
         return {
             patch: patch
@@ -137,7 +137,7 @@ window.qBittorrent.MonkeyPatch ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.MonkeyPatch);
+Object.freeze(window.HarmonAI Torrent.MonkeyPatch);
 
 // execute now
-window.qBittorrent.MonkeyPatch.patch();
+window.HarmonAI Torrent.MonkeyPatch.patch();

@@ -38,8 +38,8 @@
    ----------------------------------------------------------------- */
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.Dialog ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Dialog ??= (() => {
     const exports = () => {
         return {
             baseModalOptions: baseModalOptions,
@@ -106,7 +106,7 @@ window.qBittorrent.Dialog ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Dialog);
+Object.freeze(window.HarmonAI Torrent.Dialog);
 
 let saveWindowSize = () => {};
 let loadWindowWidth = () => {};
@@ -160,7 +160,7 @@ let setQueuePositionFN = () => {};
 let exportTorrentFN = () => {};
 
 const initializeWindows = () => {
-    const localPreferences = new window.qBittorrent.LocalPreferences.LocalPreferences();
+    const localPreferences = new window.HarmonAI Torrent.LocalPreferences.LocalPreferences();
 
     saveWindowSize = (windowName, windowId = windowName) => {
         const windowInstance = MochaUI.Windows.instances[windowId];
@@ -171,13 +171,13 @@ const initializeWindows = () => {
 
     loadWindowWidth = (windowId, defaultValue, limitToViewportWidth = true) => {
         if (limitToViewportWidth)
-            defaultValue = window.qBittorrent.Dialog.limitWidthToViewport(defaultValue);
+            defaultValue = window.HarmonAI Torrent.Dialog.limitWidthToViewport(defaultValue);
         return localPreferences.get(`window_${windowId}_width`, defaultValue);
     };
 
     loadWindowHeight = (windowId, defaultValue, limitToViewportHeight = true) => {
         if (limitToViewportHeight)
-            defaultValue = window.qBittorrent.Dialog.limitHeightToViewport(defaultValue);
+            defaultValue = window.HarmonAI Torrent.Dialog.limitHeightToViewport(defaultValue);
         return localPreferences.get(`window_${windowId}_height`, defaultValue);
     };
 
@@ -218,7 +218,7 @@ const initializeWindows = () => {
             paddingHorizontal: 0,
             width: loadWindowWidth(id, 500),
             height: loadWindowHeight(id, 350),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })
         });
@@ -246,7 +246,7 @@ const initializeWindows = () => {
                 saveWindowSize(id);
             },
             onClose: () => {
-                window.qBittorrent.TorrentCreator.unload();
+                window.HarmonAI Torrent.TorrentCreator.unload();
             }
         });
     });
@@ -273,7 +273,7 @@ const initializeWindows = () => {
             paddingHorizontal: 0,
             width: loadWindowWidth(id, 730),
             height: loadWindowHeight(id, 600),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })
         });
@@ -294,7 +294,7 @@ const initializeWindows = () => {
             paddingHorizontal: 0,
             width: loadWindowWidth(id, 900),
             height: loadWindowHeight(id, 400),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })
         });
@@ -323,7 +323,7 @@ const initializeWindows = () => {
             if (element.files.length === 0)
                 return;
 
-            window.qBittorrent.Client.uploadTorrentFiles(element.files);
+            window.HarmonAI Torrent.Client.uploadTorrentFiles(element.files);
         });
     }
 
@@ -339,7 +339,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(480),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(480),
             height: 245
         });
     };
@@ -366,7 +366,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(424),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(424),
             height: 100
         });
     };
@@ -412,7 +412,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 250
         });
     };
@@ -485,11 +485,11 @@ const initializeWindows = () => {
             padding: 10,
             width: loadWindowWidth(id, 285),
             height: loadWindowHeight(id, 415),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             }),
             onContentLoaded: () => {
-                window.qBittorrent.Statistics.render();
+                window.HarmonAI Torrent.Statistics.render();
             }
         });
     };
@@ -516,7 +516,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(424),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(424),
             height: 100
         });
     };
@@ -524,9 +524,9 @@ const initializeWindows = () => {
     deleteSelectedTorrentsFN = (forceDeleteFiles = false) => {
         const hashes = torrentsTable.selectedRowsIds();
         if (hashes.length > 0) {
-            if (window.qBittorrent.Cache.preferences.get().confirm_torrent_deletion) {
+            if (window.HarmonAI Torrent.Cache.preferences.get().confirm_torrent_deletion) {
                 new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
+                    ...window.HarmonAI Torrent.Dialog.baseModalOptions,
                     id: "confirmDeletionPage",
                     title: "QBT_TR_JS(Remove torrent(s))QBT_TR[CONTEXT=confirmDeletionDlg]",
                     data: {
@@ -628,7 +628,7 @@ const initializeWindows = () => {
             const enableAutoTMM = hashes.some((hash) => !(torrentsTable.getRow(hash).full_data.auto_tmm));
             if (enableAutoTMM) {
                 new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
+                    ...window.HarmonAI Torrent.Dialog.baseModalOptions,
                     id: "confirmAutoTMMDialog",
                     title: "QBT_TR_JS(Enable automatic torrent management)QBT_TR[CONTEXT=confirmAutoTMMDialog]",
                     data: {
@@ -661,9 +661,9 @@ const initializeWindows = () => {
     recheckFN = () => {
         const hashes = torrentsTable.selectedRowsIds();
         if (hashes.length > 0) {
-            if (window.qBittorrent.Cache.preferences.get().confirm_torrent_recheck) {
+            if (window.HarmonAI Torrent.Cache.preferences.get().confirm_torrent_recheck) {
                 new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
+                    ...window.HarmonAI Torrent.Dialog.baseModalOptions,
                     id: "confirmRecheckDialog",
                     title: "QBT_TR_JS(Recheck confirmation)QBT_TR[CONTEXT=confirmRecheckDialog]",
                     data: { hashes: hashes },
@@ -724,7 +724,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(400),
             height: 130
         });
     };
@@ -755,7 +755,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(400),
             height: 100
         });
     };
@@ -853,9 +853,9 @@ const initializeWindows = () => {
     deleteVisibleTorrentsFN = () => {
         const hashes = torrentsTable.getFilteredTorrentsHashes(selectedStatus, selectedCategory, selectedTag, selectedTracker);
         if (hashes.length > 0) {
-            if (window.qBittorrent.Cache.preferences.get().confirm_torrent_deletion) {
+            if (window.HarmonAI Torrent.Cache.preferences.get().confirm_torrent_deletion) {
                 new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
+                    ...window.HarmonAI Torrent.Dialog.baseModalOptions,
                     id: "confirmDeletionPage",
                     title: "QBT_TR_JS(Remove torrent(s))QBT_TR[CONTEXT=confirmDeletionDlg]",
                     data: {
@@ -913,7 +913,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 400
         });
     };
@@ -955,7 +955,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 400
         });
     };
@@ -978,7 +978,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 400
         });
     };
@@ -1001,7 +1001,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 400
         });
     };
@@ -1017,14 +1017,14 @@ const initializeWindows = () => {
                 if (!response.ok)
                     return;
 
-                window.qBittorrent.Filters.clearCategoryFilter();
+                window.HarmonAI Torrent.Filters.clearCategoryFilter();
                 updateMainData();
             });
     };
 
     deleteUnusedCategoriesFN = () => {
         const categories = [];
-        for (const category of window.qBittorrent.Client.categoryMap.keys()) {
+        for (const category of window.HarmonAI Torrent.Client.categoryMap.keys()) {
             if (torrentsTable.getFilteredTorrentsNumber("all", category, TAGS_ALL, TRACKERS_ALL) === 0)
                 categories.push(category);
         }
@@ -1038,7 +1038,7 @@ const initializeWindows = () => {
                 if (!response.ok)
                     return;
 
-                window.qBittorrent.Filters.clearCategoryFilter();
+                window.HarmonAI Torrent.Filters.clearCategoryFilter();
                 updateMainData();
             });
     };
@@ -1065,7 +1065,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(250),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(250),
             height: 100
         });
     };
@@ -1087,7 +1087,7 @@ const initializeWindows = () => {
     torrentRemoveAllTagsFN = () => {
         const hashes = torrentsTable.selectedRowsIds();
         if (hashes.length) {
-            if (window.qBittorrent.Cache.preferences.get().confirm_remove_all_tags
+            if (window.HarmonAI Torrent.Cache.preferences.get().confirm_remove_all_tags
                 && !confirm("QBT_TR_JS(Remove all tags from selected torrents?)QBT_TR[CONTEXT=TransferListWidget]"))
                 return;
 
@@ -1117,7 +1117,7 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(250),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(250),
             height: 100
         });
         updateMainData();
@@ -1130,12 +1130,12 @@ const initializeWindows = () => {
                 tags: tag
             })
         });
-        window.qBittorrent.Filters.clearTagFilter();
+        window.HarmonAI Torrent.Filters.clearTagFilter();
     };
 
     deleteUnusedTagsFN = () => {
         const tags = [];
-        for (const tag of window.qBittorrent.Client.tagMap.keys()) {
+        for (const tag of window.HarmonAI Torrent.Client.tagMap.keys()) {
             if (torrentsTable.getFilteredTorrentsNumber("all", CATEGORIES_ALL, tag, TRACKERS_ALL) === 0)
                 tags.push(tag);
         }
@@ -1145,7 +1145,7 @@ const initializeWindows = () => {
                 tags: tags.join(",")
             })
         });
-        window.qBittorrent.Filters.clearTagFilter();
+        window.HarmonAI Torrent.Filters.clearTagFilter();
     };
 
     deleteTrackerFN = (trackerHost) => {
@@ -1160,10 +1160,10 @@ const initializeWindows = () => {
 
         const trackerRemoved = () => {
             updateMainData();
-            window.qBittorrent.Filters.clearTrackerFilter();
+            window.HarmonAI Torrent.Filters.clearTrackerFilter();
         };
 
-        if (!window.qBittorrent.Cache.preferences.get().confirm_remove_tracker_from_all_torrents) {
+        if (!window.HarmonAI Torrent.Cache.preferences.get().confirm_remove_tracker_from_all_torrents) {
             fetch("api/v2/torrents/removeTrackers", {
                     method: "POST",
                     body: new URLSearchParams({
@@ -1193,7 +1193,7 @@ const initializeWindows = () => {
             resizable: true,
             maximizable: false,
             padding: 10,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(424),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(424),
             height: 100,
             onCloseComplete: trackerRemoved
         });
@@ -1292,10 +1292,10 @@ const initializeWindows = () => {
             });
 
             // download response to file
-            await window.qBittorrent.Misc.downloadFile(url, `${name}.torrent`, "QBT_TR_JS(Unable to export torrent file)QBT_TR[CONTEXT=MainWindow]");
+            await window.HarmonAI Torrent.Misc.downloadFile(url, `${name}.torrent`, "QBT_TR_JS(Unable to export torrent file)QBT_TR[CONTEXT=MainWindow]");
 
             // https://stackoverflow.com/questions/53560991/automatic-file-downloads-limited-to-10-files-on-chrome-browser
-            await window.qBittorrent.Misc.sleep(200);
+            await window.HarmonAI Torrent.Misc.sleep(200);
         }
     };
 
@@ -1406,7 +1406,7 @@ const initializeWindows = () => {
         new MochaUI.Window({
             id: id,
             icon: "images/qbittorrent-tray.svg",
-            title: "QBT_TR_JS(About qBittorrent)QBT_TR[CONTEXT=AboutDialog]",
+            title: "QBT_TR_JS(About HarmonAI Torrent)QBT_TR[CONTEXT=AboutDialog]",
             loadMethod: "xhr",
             contentURL: "views/about.html?v=${CACHEID}",
             require: {
@@ -1417,7 +1417,7 @@ const initializeWindows = () => {
             padding: 10,
             width: loadWindowWidth(id, 570),
             height: loadWindowHeight(id, 360),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })
         });
@@ -1442,7 +1442,7 @@ const initializeWindows = () => {
         e.preventDefault();
         e.stopPropagation();
 
-        if (confirm("QBT_TR_JS(Are you sure you want to quit qBittorrent?)QBT_TR[CONTEXT=MainWindow]")) {
+        if (confirm("QBT_TR_JS(Are you sure you want to quit HarmonAI Torrent?)QBT_TR[CONTEXT=MainWindow]")) {
             fetch("api/v2/app/shutdown", {
                     method: "POST"
                 })
@@ -1450,13 +1450,13 @@ const initializeWindows = () => {
                     if (!response.ok)
                         return;
 
-                    const shutdownMessage = "QBT_TR_JS(%1 has been shutdown)QBT_TR[CONTEXT=HttpServer]".replace("%1", window.qBittorrent.Client.mainTitle());
+                    const shutdownMessage = "QBT_TR_JS(%1 has been shutdown)QBT_TR[CONTEXT=HttpServer]".replace("%1", window.HarmonAI Torrent.Client.mainTitle());
                     document.write(`<!doctype html><html lang="${LANG}"><head> <meta charset="UTF-8"> <meta name="color-scheme" content="light dark"> <title></title> <style>* {font-family: Arial, Helvetica, sans-serif;}</style></head><body> <h1 style="text-align: center;"></h1></body></html>`);
                     document.close();
                     document.title = shutdownMessage;
                     document.querySelector("h1").textContent = shutdownMessage;
                     window.stop();
-                    window.qBittorrent.Client.stop();
+                    window.HarmonAI Torrent.Client.stop();
                 });
         }
     });

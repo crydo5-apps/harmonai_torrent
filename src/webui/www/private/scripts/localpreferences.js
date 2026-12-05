@@ -29,8 +29,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.LocalPreferences ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.LocalPreferences ??= (() => {
     const exports = () => {
         return {
             LocalPreferences: LocalPreferences,
@@ -105,4 +105,4 @@ window.qBittorrent.LocalPreferences ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.LocalPreferences);
+Object.freeze(window.HarmonAI Torrent.LocalPreferences);

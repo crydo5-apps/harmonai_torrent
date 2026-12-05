@@ -29,8 +29,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.PiecesBar ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.PiecesBar ??= (() => {
     const exports = () => {
         return {
             PiecesBar: PiecesBar,
@@ -77,7 +77,7 @@ window.qBittorrent.PiecesBar ??= (() => {
             this.shadowRoot.host.style.border = `${this._styles.borderSize}px solid ${this._styles.borderColor}`;
             this.shadowRoot.append(this._canvasEl);
 
-            this.#resizeObserver = new ResizeObserver(window.qBittorrent.Misc.createDebounceHandler(100, () => {
+            this.#resizeObserver = new ResizeObserver(window.HarmonAI Torrent.Misc.createDebounceHandler(100, () => {
                 this._refresh();
             }));
         }
@@ -218,7 +218,7 @@ window.qBittorrent.PiecesBar ??= (() => {
         /* Linear transformation from pieces to pixels.
          *
          * The canvas size can vary in width so this figures out what to draw at each pixel.
-         * Inspired by the GUI code here https://github.com/qbittorrent/qBittorrent/blob/25b3f2d1a6b14f0fe098fb79a3d034607e52deae/src/gui/properties/downloadedpiecesbar.cpp#L54
+         * Inspired by the GUI code here https://github.com/qbittorrent/HarmonAI Torrent/blob/25b3f2d1a6b14f0fe098fb79a3d034607e52deae/src/gui/properties/downloadedpiecesbar.cpp#L54
          *
          * example ratio > 1 (at least 2 pieces per pixel)
          *        +-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
@@ -374,4 +374,4 @@ window.qBittorrent.PiecesBar ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.PiecesBar);
+Object.freeze(window.HarmonAI Torrent.PiecesBar);

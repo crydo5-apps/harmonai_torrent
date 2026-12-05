@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.PropPeers ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.PropPeers ??= (() => {
     const exports = () => {
         return {
             updateData: updateData,
@@ -37,7 +37,7 @@ window.qBittorrent.PropPeers ??= (() => {
         };
     };
 
-    const torrentPeersTable = new window.qBittorrent.DynamicTable.TorrentPeersTable();
+    const torrentPeersTable = new window.HarmonAI Torrent.DynamicTable.TorrentPeersTable();
     let loadTorrentPeersTimer = -1;
     let syncTorrentPeersLastResponseId = 0;
     let show_flags = true;
@@ -116,7 +116,7 @@ window.qBittorrent.PropPeers ??= (() => {
             })
             .finally(() => {
                 clearTimeout(loadTorrentPeersTimer);
-                loadTorrentPeersTimer = loadTorrentPeersData.delay(window.qBittorrent.Client.getSyncMainDataInterval());
+                loadTorrentPeersTimer = loadTorrentPeersData.delay(window.HarmonAI Torrent.Client.getSyncMainDataInterval());
             });
     };
 
@@ -130,7 +130,7 @@ window.qBittorrent.PropPeers ??= (() => {
         torrentPeersTable.clear();
     };
 
-    const torrentPeersContextMenu = new window.qBittorrent.ContextMenu.ContextMenu({
+    const torrentPeersContextMenu = new window.HarmonAI Torrent.ContextMenu.ContextMenu({
         targets: "#torrentPeersTableDiv",
         menu: "torrentPeersMenu",
         actions: {
@@ -150,7 +150,7 @@ window.qBittorrent.PropPeers ??= (() => {
                     maximizable: false,
                     paddingVertical: 0,
                     paddingHorizontal: 0,
-                    width: window.qBittorrent.Dialog.limitWidthToViewport(350),
+                    width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(350),
                     height: 260
                 });
             },
@@ -197,4 +197,4 @@ window.qBittorrent.PropPeers ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.PropPeers);
+Object.freeze(window.HarmonAI Torrent.PropPeers);

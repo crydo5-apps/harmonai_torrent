@@ -23,8 +23,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.Statistics ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Statistics ??= (() => {
     const exports = () => {
         return {
             save: save,
@@ -72,18 +72,18 @@ window.qBittorrent.Statistics ??= (() => {
         if (!document.getElementById("statisticsContent"))
             return;
 
-        document.getElementById("AlltimeDL").textContent = window.qBittorrent.Misc.friendlyUnit(statistics.alltimeDL, false);
-        document.getElementById("AlltimeUL").textContent = window.qBittorrent.Misc.friendlyUnit(statistics.alltimeUL, false);
-        document.getElementById("TotalWastedSession").textContent = window.qBittorrent.Misc.friendlyUnit(statistics.totalWastedSession, false);
+        document.getElementById("AlltimeDL").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(statistics.alltimeDL, false);
+        document.getElementById("AlltimeUL").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(statistics.alltimeUL, false);
+        document.getElementById("TotalWastedSession").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(statistics.totalWastedSession, false);
         document.getElementById("GlobalRatio").textContent = statistics.globalRatio;
         document.getElementById("TotalPeerConnections").textContent = statistics.totalPeerConnections;
         document.getElementById("ReadCacheHits").textContent = `${statistics.readCacheHits}%`;
-        document.getElementById("TotalBuffersSize").textContent = window.qBittorrent.Misc.friendlyUnit(statistics.totalBuffersSize, false);
+        document.getElementById("TotalBuffersSize").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(statistics.totalBuffersSize, false);
         document.getElementById("WriteCacheOverload").textContent = `${statistics.writeCacheOverload}%`;
         document.getElementById("ReadCacheOverload").textContent = `${statistics.readCacheOverload}%`;
         document.getElementById("QueuedIOJobs").textContent = statistics.queuedIOJobs;
         document.getElementById("AverageTimeInQueue").textContent = `${statistics.averageTimeInQueue} μs`;
-        document.getElementById("TotalQueuedSize").textContent = window.qBittorrent.Misc.friendlyUnit(statistics.totalQueuedSize, false);
+        document.getElementById("TotalQueuedSize").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(statistics.totalQueuedSize, false);
         document.getElementById("RequestLatency").textContent = `${statistics.requestLatency} μs`;
         // Tracker statistics
         document.getElementById("queuedTrackerAnnounces").textContent = statistics.queuedTrackerAnnounces;
@@ -91,4 +91,4 @@ window.qBittorrent.Statistics ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Statistics);
+Object.freeze(window.HarmonAI Torrent.Statistics);

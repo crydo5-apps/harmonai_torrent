@@ -129,7 +129,7 @@ void registerSignalHandlers()
     abnormalExitMessage = QStringLiteral(
         "\n\n*************************************************************\n"
         "Please file a bug report at https://bug.qbittorrent.org and provide the following information:\n\n"
-        "qBittorrent version: " QBT_VERSION " %1\n"
+        "HarmonAI Torrent version: " QBT_VERSION " %1\n"
         "Libtorrent version: %2\n"
         "Qt version: %3\n"
         "Boost version: %4\n"

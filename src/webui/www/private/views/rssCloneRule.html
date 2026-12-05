@@ -44,7 +44,7 @@
 
         cloneText.value = sourceName;
 
-        cancelButton.addEventListener("click", (e) => { window.qBittorrent.Client.closeWindow(windowEl); });
+        cancelButton.addEventListener("click", (e) => { window.HarmonAI Torrent.Client.closeWindow(windowEl); });
         cloneButton.addEventListener("click", (e) => {
             const cloneName = cloneText.value.trim();
             if (cloneName === "") {
@@ -71,8 +71,8 @@
                         return;
                     }
 
-                    window.parent.qBittorrent.RssDownloader.updateRulesList();
-                    window.qBittorrent.Client.closeWindow(windowEl);
+                    window.parent.HarmonAI Torrent.RssDownloader.updateRulesList();
+                    window.HarmonAI Torrent.Client.closeWindow(windowEl);
                 });
         });
 
@@ -89,7 +89,7 @@
                 case "Escape":
                     e.preventDefault();
                     e.stopPropagation();
-                    window.qBittorrent.Client.closeWindow(windowEl);
+                    window.HarmonAI Torrent.Client.closeWindow(windowEl);
                     break;
             }
         });

@@ -33,7 +33,7 @@
             isDeletingVisibleTorrents = false,
             forceDeleteFiles = false,
         } = window.MUI.Windows.instances["confirmDeletionPage"].options.data;
-        let prefDeleteContentFiles = window.qBittorrent.Cache.preferences.get().delete_torrent_content_files;
+        let prefDeleteContentFiles = window.HarmonAI Torrent.Cache.preferences.get().delete_torrent_content_files;
         deleteCB.checked = forceDeleteFiles || prefDeleteContentFiles;
 
         let deleteMessage;
@@ -63,7 +63,7 @@
 
         // Set current "Delete files" choice as the default
         rememberButton.addEventListener("click", (e) => {
-            window.qBittorrent.Cache.preferences.set({
+            window.HarmonAI Torrent.Cache.preferences.set({
                 delete_torrent_content_files: deleteCB.checked
             }).then(() => {
                 prefDeleteContentFiles = deleteCB.checked;
@@ -73,7 +73,7 @@
         });
 
         cancelButton.focus();
-        cancelButton.addEventListener("click", (e) => { window.qBittorrent.Client.closeWindow(document.getElementById("confirmDeletionPage")); });
+        cancelButton.addEventListener("click", (e) => { window.HarmonAI Torrent.Client.closeWindow(document.getElementById("confirmDeletionPage")); });
 
         confirmButton.addEventListener("click", (e) => {
             // Some torrents might be removed when waiting for user input, so refetch the torrent list
@@ -97,7 +97,7 @@
                     torrentsTable.deselectAll();
                     updateMainData();
                     updatePropertiesPanel();
-                    window.qBittorrent.Client.closeWindow(document.getElementById("confirmDeletionPage"));
+                    window.HarmonAI Torrent.Client.closeWindow(document.getElementById("confirmDeletionPage"));
                 });
         });
     })();

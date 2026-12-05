@@ -33,8 +33,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.DynamicTable ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.DynamicTable ??= (() => {
     const exports = () => {
         return {
             TorrentsTable: TorrentsTable,
@@ -66,11 +66,11 @@ window.qBittorrent.DynamicTable ??= (() => {
     };
 
     const toDateString = (value) => {
-        return (value > 0) ? window.qBittorrent.Misc.formatDate(new Date(value * 1000)) : "";
+        return (value > 0) ? window.HarmonAI Torrent.Misc.formatDate(new Date(value * 1000)) : "";
     };
 
-    const localPreferences = new window.qBittorrent.LocalPreferences.LocalPreferences();
-    const clientData = window.qBittorrent.ClientData ?? window.parent.qBittorrent.ClientData;
+    const localPreferences = new window.HarmonAI Torrent.LocalPreferences.LocalPreferences();
+    const clientData = window.HarmonAI Torrent.ClientData ?? window.parent.HarmonAI Torrent.ClientData;
 
     class DynamicTable {
         #DynamicTableHeaderContextMenuClass = null;
@@ -113,7 +113,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             this.renderedOffset = this.dynamicTableDiv.scrollTop;
             this.renderedHeight = this.dynamicTableDiv.offsetHeight;
-            const resizeCallback = window.qBittorrent.Misc.createDebounceHandler(100, () => {
+            const resizeCallback = window.HarmonAI Torrent.Misc.createDebounceHandler(100, () => {
                 const height = this.dynamicTableDiv.offsetHeight;
                 const needRerender = this.renderedHeight < height;
                 this.renderedHeight = height;
@@ -392,7 +392,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         setupDynamicTableHeaderContextMenuClass() {
-            this.#DynamicTableHeaderContextMenuClass ??= class extends window.qBittorrent.ContextMenu.ContextMenu {
+            this.#DynamicTableHeaderContextMenuClass ??= class extends window.HarmonAI Torrent.ContextMenu.ContextMenu {
                 updateMenuItems() {
                     for (let i = 0; i < this.dynamicTable.columns.length; ++i) {
                         if (this.dynamicTable.columns[i].caption === "")
@@ -588,7 +588,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const value2 = this.getRowValue(row2);
                 if ((typeof(value1) === "number") && (typeof(value2) === "number"))
                     return compareNumbers(value1, value2);
-                return window.qBittorrent.Misc.naturalSortCollator.compare(value1, value2);
+                return window.HarmonAI Torrent.Misc.naturalSortCollator.compare(value1, value2);
             };
             column["updateTd"] = function(td, row) {
                 const value = this.getRowValue(row);
@@ -935,7 +935,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         updateTable(fullUpdate = false) {
             const rows = this.getFilteredAndSortedRows();
             const rowIds = new Set(rows.map(row => row.rowId));
-            window.qBittorrent.Misc.filterInPlace(this.selectedRows, (selectedRow => rowIds.has(selectedRow)));
+            window.HarmonAI Torrent.Misc.filterInPlace(this.selectedRows, (selectedRow => rowIds.has(selectedRow)));
 
             // rerender on table update
             this.rerender(rows);
@@ -1214,7 +1214,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             };
 
             const displaySize = function(td, row) {
-                const size = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), false);
+                const size = window.HarmonAI Torrent.Misc.friendlyUnit(this.getRowValue(row), false);
                 td.textContent = size;
                 td.title = size;
             };
@@ -1243,21 +1243,21 @@ window.qBittorrent.DynamicTable ??= (() => {
             };
 
             const displaySpeed = function(td, row) {
-                const speed = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), true);
+                const speed = window.HarmonAI Torrent.Misc.friendlyUnit(this.getRowValue(row), true);
                 td.textContent = speed;
                 td.title = speed;
             };
 
             const displaySpeedOrInfinity = function(td, row) {
                 const speed = this.getRowValue(row);
-                const formattedSpeed = (speed === 0) ? "∞" : window.qBittorrent.Misc.friendlyUnit(speed, true);
+                const formattedSpeed = (speed === 0) ? "∞" : window.HarmonAI Torrent.Misc.friendlyUnit(speed, true);
                 td.textContent = formattedSpeed;
                 td.title = formattedSpeed;
             };
 
             const displayRatio = function(td, row) {
                 const ratio = this.getRowValue(row);
-                const string = (ratio === -1) ? "∞" : window.qBittorrent.Misc.toFixedPointString(ratio, 2);
+                const string = (ratio === -1) ? "∞" : window.HarmonAI Torrent.Misc.toFixedPointString(ratio, 2);
                 td.textContent = string;
                 td.title = string;
             };
@@ -1418,7 +1418,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // progress
             this.columns["progress"].updateTd = function(td, row) {
                 const progress = this.getRowValue(row);
-                const progressFormatted = window.qBittorrent.Misc.toFixedPointString((progress * 100), 1);
+                const progressFormatted = window.HarmonAI Torrent.Misc.toFixedPointString((progress * 100), 1);
 
                 const div = td.firstElementChild;
                 if (div !== null) {
@@ -1426,7 +1426,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                         div.setValue(progressFormatted);
                 }
                 else {
-                    td.append(new window.qBittorrent.ProgressBar.ProgressBar(progressFormatted));
+                    td.append(new window.HarmonAI Torrent.ProgressBar.ProgressBar(progressFormatted));
                 }
             };
             this.columns["progress"].staticWidth = 100;
@@ -1445,7 +1445,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             // eta
             this.columns["eta"].updateTd = function(td, row) {
-                const eta = window.qBittorrent.Misc.friendlyDuration(this.getRowValue(row), window.qBittorrent.Misc.MAX_ETA, window.qBittorrent.Misc.TIME_RESOLUTION.Seconds);
+                const eta = window.HarmonAI Torrent.Misc.friendlyDuration(this.getRowValue(row), window.HarmonAI Torrent.Misc.MAX_ETA, window.HarmonAI Torrent.Misc.TIME_RESOLUTION.Seconds);
                 td.textContent = eta;
                 td.title = eta;
             };
@@ -1468,7 +1468,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // tracker
             this.columns["tracker"].updateTd = function(td, row) {
                 const value = this.getRowValue(row);
-                const tracker = displayFullURLTrackerColumn ? value : window.qBittorrent.Misc.getHost(value);
+                const tracker = displayFullURLTrackerColumn ? value : window.HarmonAI Torrent.Misc.getHost(value);
                 td.textContent = tracker;
                 td.title = value;
             };
@@ -1490,9 +1490,9 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const seedingTime = this.getRowValue(row, 1);
                 const time = (seedingTime > 0)
                     ? ("QBT_TR_JS(%1 (seeded for %2))QBT_TR[CONTEXT=TransferListDelegate]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyDuration(activeTime))
-                        .replace("%2", window.qBittorrent.Misc.friendlyDuration(seedingTime)))
-                    : window.qBittorrent.Misc.friendlyDuration(activeTime);
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyDuration(activeTime))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyDuration(seedingTime)))
+                    : window.HarmonAI Torrent.Misc.friendlyDuration(activeTime);
                 td.textContent = time;
                 td.title = time;
             };
@@ -1514,7 +1514,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     td.title = "∞";
                 }
                 else {
-                    const formattedVal = "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.qBittorrent.Misc.friendlyDuration((Date.now() / 1000) - val));
+                    const formattedVal = "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.HarmonAI Torrent.Misc.friendlyDuration((Date.now() / 1000) - val));
                     td.textContent = formattedVal;
                     td.title = formattedVal;
                 }
@@ -1522,7 +1522,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             // availability
             this.columns["availability"].updateTd = function(td, row) {
-                const value = window.qBittorrent.Misc.toFixedPointString(this.getRowValue(row), 3);
+                const value = window.HarmonAI Torrent.Misc.toFixedPointString(this.getRowValue(row), 3);
                 td.textContent = value;
                 td.title = value;
             };
@@ -1533,7 +1533,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             // reannounce
             this.columns["reannounce"].updateTd = function(td, row) {
-                const time = window.qBittorrent.Misc.friendlyDuration(this.getRowValue(row));
+                const time = window.HarmonAI Torrent.Misc.friendlyDuration(this.getRowValue(row));
                 td.textContent = time;
                 td.title = time;
             };
@@ -1622,7 +1622,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     break; // do nothing
 
                 default: {
-                    const selectedCategory = window.qBittorrent.Client.categoryMap.get(category);
+                    const selectedCategory = window.HarmonAI Torrent.Client.categoryMap.get(category);
                     if (selectedCategory !== undefined) {
                         const selectedCategoryName = `${category}/`;
                         const torrentCategoryName = `${row["full_data"].category}/`;
@@ -1699,7 +1699,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                         return false;
                 }
                 else {
-                    if ((filterTerms.length > 0) && !window.qBittorrent.Misc.containsAllTerms(textToSearch, filterTerms))
+                    if ((filterTerms.length > 0) && !window.HarmonAI Torrent.Misc.containsAllTerms(textToSearch, filterTerms))
                         return false;
                 }
             }
@@ -1838,20 +1838,20 @@ window.qBittorrent.DynamicTable ??= (() => {
         initColumnsFunctions() {
             const displayProgress = function(td, row) {
                 const progress = this.getRowValue(row);
-                const progressFormatted = `${window.qBittorrent.Misc.toFixedPointString((progress * 100), 1)}%`;
+                const progressFormatted = `${window.HarmonAI Torrent.Misc.toFixedPointString((progress * 100), 1)}%`;
                 td.textContent = progressFormatted;
                 td.title = progressFormatted;
             };
 
             const displaySpeed = function(td, row) {
                 const speed = this.getRowValue(row);
-                const formattedSpeed = (speed === 0) ? "" : window.qBittorrent.Misc.friendlyUnit(speed, true);
+                const formattedSpeed = (speed === 0) ? "" : window.HarmonAI Torrent.Misc.friendlyUnit(speed, true);
                 td.textContent = formattedSpeed;
                 td.title = formattedSpeed;
             };
 
             const displaySize = function(td, row) {
-                const size = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), false);
+                const size = window.HarmonAI Torrent.Misc.friendlyUnit(this.getRowValue(row), false);
                 td.textContent = size;
                 td.title = size;
             };
@@ -1932,7 +1932,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         initColumnsFunctions() {
             const displaySize = function(td, row) {
-                const size = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), false);
+                const size = window.HarmonAI Torrent.Misc.friendlyUnit(this.getRowValue(row), false);
                 td.textContent = size;
                 td.title = size;
             };
@@ -1958,8 +1958,8 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         getFilteredAndSortedRows() {
             const getSizeFilters = () => {
-                let minSize = (window.qBittorrent.Search.searchSizeFilter.min > 0) ? (window.qBittorrent.Search.searchSizeFilter.min * Math.pow(1024, window.qBittorrent.Search.searchSizeFilter.minUnit)) : 0;
-                let maxSize = (window.qBittorrent.Search.searchSizeFilter.max > 0) ? (window.qBittorrent.Search.searchSizeFilter.max * Math.pow(1024, window.qBittorrent.Search.searchSizeFilter.maxUnit)) : 0;
+                let minSize = (window.HarmonAI Torrent.Search.searchSizeFilter.min > 0) ? (window.HarmonAI Torrent.Search.searchSizeFilter.min * Math.pow(1024, window.HarmonAI Torrent.Search.searchSizeFilter.minUnit)) : 0;
+                let maxSize = (window.HarmonAI Torrent.Search.searchSizeFilter.max > 0) ? (window.HarmonAI Torrent.Search.searchSizeFilter.max * Math.pow(1024, window.HarmonAI Torrent.Search.searchSizeFilter.maxUnit)) : 0;
 
                 if ((minSize > maxSize) && (maxSize > 0)) {
                     const tmp = minSize;
@@ -1974,8 +1974,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             };
 
             const getSeedsFilters = () => {
-                let minSeeds = (window.qBittorrent.Search.searchSeedsFilter.min > 0) ? window.qBittorrent.Search.searchSeedsFilter.min : 0;
-                let maxSeeds = (window.qBittorrent.Search.searchSeedsFilter.max > 0) ? window.qBittorrent.Search.searchSeedsFilter.max : 0;
+                let minSeeds = (window.HarmonAI Torrent.Search.searchSeedsFilter.min > 0) ? window.HarmonAI Torrent.Search.searchSeedsFilter.min : 0;
+                let maxSeeds = (window.HarmonAI Torrent.Search.searchSeedsFilter.max > 0) ? window.HarmonAI Torrent.Search.searchSeedsFilter.max : 0;
 
                 if ((minSeeds > maxSeeds) && (maxSeeds > 0)) {
                     const tmp = minSeeds;
@@ -1990,18 +1990,18 @@ window.qBittorrent.DynamicTable ??= (() => {
             };
 
             let filteredRows = [];
-            const searchTerms = window.qBittorrent.Search.searchText.pattern.toLowerCase().split(" ");
-            const filterTerms = window.qBittorrent.Search.searchText.filterPattern.toLowerCase().split(" ");
+            const searchTerms = window.HarmonAI Torrent.Search.searchText.pattern.toLowerCase().split(" ");
+            const filterTerms = window.HarmonAI Torrent.Search.searchText.filterPattern.toLowerCase().split(" ");
             const sizeFilters = getSizeFilters();
             const seedsFilters = getSeedsFilters();
             const searchInTorrentName = document.getElementById("searchInTorrentName").value === "names";
 
-            if (searchInTorrentName || (filterTerms.length > 0) || (window.qBittorrent.Search.searchSizeFilter.min > 0) || (window.qBittorrent.Search.searchSizeFilter.max > 0)) {
+            if (searchInTorrentName || (filterTerms.length > 0) || (window.HarmonAI Torrent.Search.searchSizeFilter.min > 0) || (window.HarmonAI Torrent.Search.searchSizeFilter.max > 0)) {
                 for (const row of this.getRowValues()) {
 
-                    if (searchInTorrentName && !window.qBittorrent.Misc.containsAllTerms(row.full_data.fileName, searchTerms))
+                    if (searchInTorrentName && !window.HarmonAI Torrent.Misc.containsAllTerms(row.full_data.fileName, searchTerms))
                         continue;
-                    if ((filterTerms.length > 0) && !window.qBittorrent.Misc.containsAllTerms(row.full_data.fileName, filterTerms))
+                    if ((filterTerms.length > 0) && !window.HarmonAI Torrent.Misc.containsAllTerms(row.full_data.fileName, filterTerms))
                         continue;
                     if ((sizeFilters.min > 0) && (row.full_data.fileSize < sizeFilters.min))
                         continue;
@@ -2092,7 +2092,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                 const value1 = this.getRowValue(row1);
                 const value2 = this.getRowValue(row2);
-                return window.qBittorrent.Misc.naturalSortCollator.compare(value1, value2);
+                return window.HarmonAI Torrent.Misc.naturalSortCollator.compare(value1, value2);
             };
 
             this.columns["url"].updateTd = (td, row) => {
@@ -2204,7 +2204,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             const friendlyDuration = function(td, row) {
                 const value = this.getRowValue(row) ?? 0;
                 const seconds = Math.max(value - (Date.now() / 1000), 0);
-                const duration = window.qBittorrent.Misc.friendlyDuration(seconds, window.qBittorrent.Misc.MAX_ETA);
+                const duration = window.HarmonAI Torrent.Misc.friendlyDuration(seconds, window.HarmonAI Torrent.Misc.MAX_ETA);
                 td.textContent = duration;
                 td.title = duration;
             };
@@ -2252,7 +2252,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (!tr || (tr.rowId.startsWith("** [") || tr.rowId.startsWith("endpoint|")))
                     return;
 
-                window.qBittorrent.PropTrackers.editTracker(tr);
+                window.HarmonAI Torrent.PropTrackers.editTracker(tr);
             });
         }
     }
@@ -2264,7 +2264,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         prevFilteredRows = [];
         prevSortedColumn = null;
         prevReverseSort = null;
-        fileTree = new window.qBittorrent.FileTree.FileTree();
+        fileTree = new window.HarmonAI Torrent.FileTree.FileTree();
         supportCollapsing = true;
         collapseState = new Map();
         fileNameColumn = "name";
@@ -2279,7 +2279,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             if (this.getRowSize() === 0)
                 return;
 
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
             if (this.isAllCheckboxesChecked()) {
                 checkbox.state = TriState.Checked;
                 checkbox.indeterminate = false;
@@ -2406,11 +2406,11 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         isAllCheckboxesChecked() {
-            return this.fileTree.toArray().every((node) => node.checked === window.qBittorrent.FileTree.TriState.Checked);
+            return this.fileTree.toArray().every((node) => node.checked === window.HarmonAI Torrent.FileTree.TriState.Checked);
         }
 
         isAllCheckboxesUnchecked() {
-            return this.fileTree.toArray().every((node) => node.checked !== window.qBittorrent.FileTree.TriState.Checked);
+            return this.fileTree.toArray().every((node) => node.checked !== window.HarmonAI Torrent.FileTree.TriState.Checked);
         }
 
         populateTable(root) {
@@ -2480,13 +2480,13 @@ window.qBittorrent.DynamicTable ??= (() => {
             const that = this;
 
             const displaySize = function(td, row) {
-                const size = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), false);
+                const size = window.HarmonAI Torrent.Misc.friendlyUnit(this.getRowValue(row), false);
                 td.textContent = size;
                 td.title = size;
             };
 
             const displayPercentage = function(td, row) {
-                const value = window.qBittorrent.Misc.friendlyPercentage(this.getRowValue(row));
+                const value = window.HarmonAI Torrent.Misc.friendlyPercentage(this.getRowValue(row));
                 td.textContent = value;
                 td.title = value;
             };
@@ -2506,9 +2506,9 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                 const downloadCheckbox = td.children[1];
                 if (downloadCheckbox === undefined)
-                    td.append(window.qBittorrent.TorrentContent.createDownloadCheckbox(id, fileId, value));
+                    td.append(window.HarmonAI Torrent.TorrentContent.createDownloadCheckbox(id, fileId, value));
                 else
-                    window.qBittorrent.TorrentContent.updateDownloadCheckbox(downloadCheckbox, id, fileId, value);
+                    window.HarmonAI Torrent.TorrentContent.updateDownloadCheckbox(downloadCheckbox, id, fileId, value);
 
             };
             this.columns["checked"].staticWidth = 50;
@@ -2586,7 +2586,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                     const progressBar = td.firstElementChild;
                     if (progressBar === null)
-                        td.append(new window.qBittorrent.ProgressBar.ProgressBar(value));
+                        td.append(new window.HarmonAI Torrent.ProgressBar.ProgressBar(value));
                     else
                         progressBar.setValue(value);
                 };
@@ -2601,9 +2601,9 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                 const priorityCombo = td.firstElementChild;
                 if (priorityCombo === null)
-                    td.append(window.qBittorrent.TorrentContent.createPriorityCombo(id, fileId, value));
+                    td.append(window.HarmonAI Torrent.TorrentContent.createPriorityCombo(id, fileId, value));
                 else
-                    window.qBittorrent.TorrentContent.updatePriorityCombo(priorityCombo, id, fileId, value);
+                    window.HarmonAI Torrent.TorrentContent.updatePriorityCombo(priorityCombo, id, fileId, value);
             };
             this.columns["priority"].staticWidth = 140;
 
@@ -2661,7 +2661,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                     // ready to check results from children at this point
 
-                    if (node._hasChildrenAdded || window.qBittorrent.Misc.containsAllTerms(node.name, filterTerms)) {
+                    if (node._hasChildrenAdded || window.HarmonAI Torrent.Misc.containsAllTerms(node.name, filterTerms)) {
                         ret.push(this.getRow(node));
                         delete node._hasChildrenAdded;
 
@@ -2674,7 +2674,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     delete node._visited;
                 }
                 else {
-                    if (window.qBittorrent.Misc.containsAllTerms(node[this.fileNameColumn], filterTerms)) {
+                    if (window.HarmonAI Torrent.Misc.containsAllTerms(node[this.fileNameColumn], filterTerms)) {
                         ret.push(this.getRow(node));
 
                         const parent = node.root;
@@ -2773,9 +2773,9 @@ window.qBittorrent.DynamicTable ??= (() => {
         headerCheckboxId = "rootMultiRename_cb";
 
         getSelectedRows() {
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
             const nodes = this.fileTree.toArray();
-            window.qBittorrent.Misc.filterInPlace(nodes, (node => node.checked === TriState.Checked));
+            window.HarmonAI Torrent.Misc.filterInPlace(nodes, (node => node.checked === TriState.Checked));
             return nodes;
         }
 
@@ -2795,7 +2795,7 @@ window.qBittorrent.DynamicTable ??= (() => {
          * Toggles the global checkbox and all checkboxes underneath
          */
         toggleHeaderCheckbox() {
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
             const checkbox = document.getElementById(this.headerCheckboxId);
             const isChecked = checkbox.checked || checkbox.indeterminate;
 
@@ -2819,7 +2819,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         toggleNodeTreeCheckbox(rowId, checkState) {
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
             const node = this.getNode(rowId);
             node.checked = checkState;
             const checkbox = document.getElementById(`cbRename${rowId}`);
@@ -2832,7 +2832,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         initColumnsFunctions() {
             const that = this;
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
 
             // checked
             this.columns["checked"].updateTd = (td, row) => {
@@ -2958,7 +2958,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         selectRow() {}
 
         reselectRows(rowIds) {
-            const TriState = window.qBittorrent.FileTree.TriState;
+            const TriState = window.HarmonAI Torrent.FileTree.TriState;
             this.deselectAll();
             for (const tr of this.getTrs()) {
                 if (rowIds.includes(tr.rowId)) {
@@ -3064,7 +3064,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const row = this.getRow(rowId);
             const path = row.full_data.dataPath;
-            window.qBittorrent.Rss.showRssFeed(path);
+            window.HarmonAI Torrent.Rss.showRssFeed(path);
         }
         setupCommonEvents() {
             super.setupCommonEvents();
@@ -3073,7 +3073,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (!tr || (tr.rowId === "0"))
                     return;
 
-                window.qBittorrent.Rss.moveItem(this.getRow(tr.rowId).full_data.dataPath);
+                window.HarmonAI Torrent.Rss.moveItem(this.getRow(tr.rowId).full_data.dataPath);
             });
         }
         updateRowElement(tr, rowId, top) {
@@ -3111,7 +3111,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             const row = this.getRow(rowId);
             const data = row.full_data;
             data.isRead = true;
-            window.qBittorrent.Rss.showDetails(data.feedUid, data.dataId);
+            window.HarmonAI Torrent.Rss.showDetails(data.feedUid, data.dataId);
         }
 
         setupCommonEvents() {
@@ -3122,7 +3122,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     return;
 
                 const { name, torrentURL } = this.getRow(tr.rowId).full_data;
-                qBittorrent.Client.createAddTorrentWindow(name, torrentURL);
+                HarmonAI Torrent.Client.createAddTorrentWindow(name, torrentURL);
             });
         }
         updateRowElement(tr, rowId, top) {
@@ -3144,12 +3144,12 @@ window.qBittorrent.DynamicTable ??= (() => {
                     checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
                         const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderRulesTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderRulesTable.updateRowData({
+                        const row = window.HarmonAI Torrent.RssDownloader.rssDownloaderRulesTable.getRow(targetId);
+                        window.HarmonAI Torrent.RssDownloader.rssDownloaderRulesTable.updateRowData({
                             rowId: row.rowId,
                             checked: checkbox.checked
                         });
-                        window.qBittorrent.RssDownloader.modifyRuleState(row.full_data.name, "enabled", checkbox.checked);
+                        window.HarmonAI Torrent.RssDownloader.modifyRuleState(row.full_data.name, "enabled", checkbox.checked);
                         e.stopPropagation();
                     });
 
@@ -3172,7 +3172,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (!tr)
                     return;
 
-                window.qBittorrent.RssDownloader.renameRule(this.getRow(tr.rowId).full_data.name);
+                window.HarmonAI Torrent.RssDownloader.renameRule(this.getRow(tr.rowId).full_data.name);
             });
         }
         selectRow(rowId) {
@@ -3180,7 +3180,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const row = this.getRow(rowId);
             const name = row.full_data.name;
-            window.qBittorrent.RssDownloader.showRule(name);
+            window.HarmonAI Torrent.RssDownloader.showRule(name);
         }
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
@@ -3201,8 +3201,8 @@ window.qBittorrent.DynamicTable ??= (() => {
                     checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
                         const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.updateRowData({
+                        const row = window.HarmonAI Torrent.RssDownloader.rssDownloaderFeedSelectionTable.getRow(targetId);
+                        window.HarmonAI Torrent.RssDownloader.rssDownloaderFeedSelectionTable.updateRowData({
                             rowId: row.rowId,
                             checked: checkbox.checked
                         });
@@ -3305,15 +3305,15 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         getFilteredAndSortedRows() {
             let filteredRows = [];
-            this.filterText = window.qBittorrent.Log.getFilterText();
+            this.filterText = window.HarmonAI Torrent.Log.getFilterText();
             const filterTerms = (this.filterText.length > 0) ? this.filterText.toLowerCase().split(" ") : [];
-            const logLevels = window.qBittorrent.Log.getSelectedLevels();
+            const logLevels = window.HarmonAI Torrent.Log.getSelectedLevels();
             if ((filterTerms.length > 0) || (logLevels.length < 4)) {
                 for (const row of this.getRowValues()) {
                     if (!logLevels.includes(row.full_data.type.toString()))
                         continue;
 
-                    if ((filterTerms.length > 0) && !window.qBittorrent.Misc.containsAllTerms(row.full_data.message, filterTerms))
+                    if ((filterTerms.length > 0) && !window.HarmonAI Torrent.Misc.containsAllTerms(row.full_data.message, filterTerms))
                         continue;
 
                     filteredRows.push(row);
@@ -3363,11 +3363,11 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         getFilteredAndSortedRows() {
             let filteredRows = [];
-            this.filterText = window.qBittorrent.Log.getFilterText();
+            this.filterText = window.HarmonAI Torrent.Log.getFilterText();
             const filterTerms = (this.filterText.length > 0) ? this.filterText.toLowerCase().split(" ") : [];
             if (filterTerms.length > 0) {
                 for (const row of this.getRowValues()) {
-                    if ((filterTerms.length > 0) && !window.qBittorrent.Misc.containsAllTerms(row.full_data.ip, filterTerms))
+                    if ((filterTerms.length > 0) && !window.HarmonAI Torrent.Misc.containsAllTerms(row.full_data.ip, filterTerms))
                         continue;
 
                     filteredRows.push(row);
@@ -3530,7 +3530,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                         div.setValue(progress);
                 }
                 else {
-                    td.append(new window.qBittorrent.ProgressBar.ProgressBar(progress));
+                    td.append(new window.HarmonAI Torrent.ProgressBar.ProgressBar(progress));
                 }
             };
             this.columns["progress"].staticWidth = 100;
@@ -3538,7 +3538,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // piece_size
             this.columns["piece_size"].updateTd = function(td, row) {
                 const pieceSize = this.getRowValue(row);
-                const size = (pieceSize === 0) ? "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TorrentCreator]" : window.qBittorrent.Misc.friendlyUnit(pieceSize, false);
+                const size = (pieceSize === 0) ? "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TorrentCreator]" : window.HarmonAI Torrent.Misc.friendlyUnit(pieceSize, false);
                 td.textContent = size;
                 td.title = size;
             };
@@ -3583,13 +3583,13 @@ window.qBittorrent.DynamicTable ??= (() => {
                 this.deselectAll();
                 this.selectRow(tr.rowId);
 
-                window.qBittorrent.TorrentCreator.exportTorrents();
+                window.HarmonAI Torrent.TorrentCreator.exportTorrents();
             });
         }
     }
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.DynamicTable);
+Object.freeze(window.HarmonAI Torrent.DynamicTable);
 
 /*************************************************************/

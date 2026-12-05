@@ -32,8 +32,8 @@
 File implementing auto-fill for the path input field in the path dialogs.
 */
 
-window.qBittorrent ??= {};
-window.qBittorrent.pathAutofill ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.pathAutofill ??= (() => {
     const exports = () => {
         return {
             attachPathAutofill: attachPathAutofill
@@ -94,4 +94,4 @@ window.qBittorrent.pathAutofill ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.pathAutofill);
+Object.freeze(window.HarmonAI Torrent.pathAutofill);

@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.ColorScheme ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.ColorScheme ??= (() => {
     const exports = () => {
         return {
             update,
@@ -37,7 +37,7 @@ window.qBittorrent.ColorScheme ??= (() => {
     };
 
     const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const clientData = window.parent.qBittorrent.ClientData;
+    const clientData = window.parent.HarmonAI Torrent.ClientData;
 
     const update = () => {
         const root = document.documentElement;
@@ -54,4 +54,4 @@ window.qBittorrent.ColorScheme ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.ColorScheme);
+Object.freeze(window.HarmonAI Torrent.ColorScheme);

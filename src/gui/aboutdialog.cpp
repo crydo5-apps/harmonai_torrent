@@ -56,7 +56,7 @@ AboutDialog::AboutDialog(QWidget *parent)
     m_ui->setupUi(this);
 
     // Title
-    m_ui->labelName->setText(QStringLiteral("<b><h2>qBittorrent " QBT_VERSION "</h2></b>"));
+    m_ui->labelName->setText(QStringLiteral("<b><h2>HarmonAI Torrent " QBT_VERSION "</h2></b><br><small>based on qBittorrent</small>"));
 
     m_ui->logo->setPixmap(UIThemeManager::instance()->getScaledPixmap(u"qbittorrent-tray"_s, 32));
 

@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.PropFiles ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.PropFiles ??= (() => {
     const exports = () => {
         return {
             updateData: updateData,
@@ -41,7 +41,7 @@ window.qBittorrent.PropFiles ??= (() => {
 
     const onFilePriorityChanged = (fileIds, priority) => {
         // ignore folders
-        fileIds = fileIds.filter(id => !window.qBittorrent.TorrentContent.isFolder(id));
+        fileIds = fileIds.filter(id => !window.HarmonAI Torrent.TorrentContent.isFolder(id));
 
         clearTimeout(loadTorrentFilesDataTimer);
         loadTorrentFilesDataTimer = -1;
@@ -99,13 +99,13 @@ window.qBittorrent.PropFiles ??= (() => {
 
                 const files = await response.json();
 
-                window.qBittorrent.TorrentContent.clearFilterInputTimer();
+                window.HarmonAI Torrent.TorrentContent.clearFilterInputTimer();
 
                 if (files.length === 0) {
                     torrentFilesTable.clear();
                 }
                 else {
-                    window.qBittorrent.TorrentContent.updateData(files);
+                    window.HarmonAI Torrent.TorrentContent.updateData(files);
                     if (loadedNewTorrent)
                         torrentFilesTable.collapseAllNodes();
                 }
@@ -136,7 +136,7 @@ window.qBittorrent.PropFiles ??= (() => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(400),
             height: 100,
             onCloseComplete: () => {
                 updateData();
@@ -173,7 +173,7 @@ window.qBittorrent.PropFiles ??= (() => {
             multiFileRename(current_hash, selectedRows);
     };
 
-    const torrentFilesTable = window.qBittorrent.TorrentContent.init("torrentFilesTableDiv", window.qBittorrent.DynamicTable.TorrentFilesTable, onFilePriorityChanged, onFileRenameHandler);
+    const torrentFilesTable = window.HarmonAI Torrent.TorrentContent.init("torrentFilesTableDiv", window.HarmonAI Torrent.DynamicTable.TorrentFilesTable, onFilePriorityChanged, onFileRenameHandler);
 
     const clear = () => {
         torrentFilesTable.clear();
@@ -182,4 +182,4 @@ window.qBittorrent.PropFiles ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.PropFiles);
+Object.freeze(window.HarmonAI Torrent.PropFiles);

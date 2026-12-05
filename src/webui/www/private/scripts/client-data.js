@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.ClientData ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.ClientData ??= (() => {
     const exports = () => {
         return new ClientData();
     };
@@ -123,4 +123,4 @@ window.qBittorrent.ClientData ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.ClientData);
+Object.freeze(window.HarmonAI Torrent.ClientData);

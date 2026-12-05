@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.TorrentContent ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.TorrentContent ??= (() => {
     const exports = () => {
         return {
             init: init,
@@ -45,8 +45,8 @@ window.qBittorrent.TorrentContent ??= (() => {
     };
 
     let torrentFilesTable;
-    const FilePriority = window.qBittorrent.FileTree.FilePriority;
-    const TriState = window.qBittorrent.FileTree.TriState;
+    const FilePriority = window.HarmonAI Torrent.FileTree.FilePriority;
+    const TriState = window.HarmonAI Torrent.FileTree.TriState;
     let torrentFilesFilterInputTimer = -1;
     let onFilePriorityChanged = null;
 
@@ -282,9 +282,9 @@ window.qBittorrent.TorrentContent ??= (() => {
                 fileId: index,
                 checked: (ignore ? TriState.Unchecked : TriState.Checked),
                 fileName: file.name,
-                name: window.qBittorrent.Filesystem.fileName(file.name),
+                name: window.HarmonAI Torrent.Filesystem.fileName(file.name),
                 size: file.size,
-                progress: window.qBittorrent.Misc.toFixedPointString((file.progress * 100), 1),
+                progress: window.HarmonAI Torrent.Misc.toFixedPointString((file.progress * 100), 1),
                 priority: normalizePriority(file.priority),
                 availability: file.availability
             };
@@ -300,10 +300,10 @@ window.qBittorrent.TorrentContent ??= (() => {
         const selectedFiles = torrentFilesTable.selectedRowsIds();
         let rowId = 0;
 
-        const rootNode = new window.qBittorrent.FileTree.FolderNode();
+        const rootNode = new window.HarmonAI Torrent.FileTree.FolderNode();
 
         for (const row of rows) {
-            const pathItems = row.fileName.split(window.qBittorrent.Filesystem.PathSeparator);
+            const pathItems = row.fileName.split(window.HarmonAI Torrent.Filesystem.PathSeparator);
 
             pathItems.pop(); // remove last item (i.e. file name)
             let parent = rootNode;
@@ -323,10 +323,10 @@ window.qBittorrent.TorrentContent ??= (() => {
                 }
 
                 if (folderNode === null) {
-                    folderNode = new window.qBittorrent.FileTree.FolderNode();
+                    folderNode = new window.HarmonAI Torrent.FileTree.FolderNode();
                     folderNode.path = (parent.path === "")
                         ? folderName
-                        : [parent.path, folderName].join(window.qBittorrent.Filesystem.PathSeparator);
+                        : [parent.path, folderName].join(window.HarmonAI Torrent.Filesystem.PathSeparator);
                     folderNode.name = folderName;
                     folderNode.rowId = rowId;
                     folderNode.root = parent;
@@ -339,7 +339,7 @@ window.qBittorrent.TorrentContent ??= (() => {
             }
 
             const isChecked = row.checked ? TriState.Checked : TriState.Unchecked;
-            const childNode = new window.qBittorrent.FileTree.FileNode();
+            const childNode = new window.HarmonAI Torrent.FileTree.FileNode();
             childNode.name = row.name;
             childNode.path = row.fileName;
             childNode.rowId = rowId;
@@ -455,7 +455,7 @@ window.qBittorrent.TorrentContent ??= (() => {
 
         torrentFilesTable = new tableClass();
 
-        const torrentFilesContextMenu = new window.qBittorrent.ContextMenu.ContextMenu({
+        const torrentFilesContextMenu = new window.HarmonAI Torrent.ContextMenu.ContextMenu({
             targets: `#${tableId} tbody tr`,
             menu: "torrentFilesMenu",
             actions: {
@@ -467,10 +467,10 @@ window.qBittorrent.TorrentContent ??= (() => {
                 },
                 Download: async (element, ref) => {
                     for (const url of getSelectedFilesURL()) {
-                        await window.qBittorrent.Misc.downloadFileStream(url);
+                        await window.HarmonAI Torrent.Misc.downloadFileStream(url);
 
                         // https://stackoverflow.com/questions/53560991/automatic-file-downloads-limited-to-10-files-on-chrome-browser
-                        await window.qBittorrent.Misc.sleep(1000);
+                        await window.HarmonAI Torrent.Misc.sleep(1000);
                     }
                 },
                 CopyPath: async (element, ref) => {
@@ -489,7 +489,7 @@ window.qBittorrent.TorrentContent ??= (() => {
                         names.push(savePath);
                         names.reverse();
 
-                        files.push(names.join(window.qBittorrent.Filesystem.getServerPathSeparator()));
+                        files.push(names.join(window.HarmonAI Torrent.Filesystem.getServerPathSeparator()));
                     }
 
                     await clipboardCopy(files.join("\n"));
@@ -574,7 +574,7 @@ window.qBittorrent.TorrentContent ??= (() => {
                     torrentFilesTable.collapseAllNodes();
                 else
                     torrentFilesTable.expandAllNodes();
-            }, window.qBittorrent.Misc.FILTER_INPUT_DELAY);
+            }, window.HarmonAI Torrent.Misc.FILTER_INPUT_DELAY);
         });
 
         return torrentFilesTable;
@@ -605,4 +605,4 @@ window.qBittorrent.TorrentContent ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.TorrentContent);
+Object.freeze(window.HarmonAI Torrent.TorrentContent);

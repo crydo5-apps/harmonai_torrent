@@ -19,8 +19,8 @@
     <div>
         <input type="text" id="newPluginPath" placeholder="QBT_TR_HTML(URL or local directory)QBT_TR[CONTEXT=PluginSourceDlg]" autocorrect="off" autocapitalize="none">
         <div style="margin-top: 10px; text-align: center;">
-            <button type="button" id="newPluginCancel" onclick="window.qBittorrent.Client.closeWindow(document.getElementById('installSearchPlugin'));">QBT_TR_HTML(Cancel)QBT_TR[CONTEXT=PluginSourceDlg]</button>
-            <button type="button" id="newPluginOk" onclick="qBittorrent.InstallSearchPlugin.newPluginOk();">QBT_TR_HTML(Ok)QBT_TR[CONTEXT=PluginSourceDlg]</button>
+            <button type="button" id="newPluginCancel" onclick="window.HarmonAI Torrent.Client.closeWindow(document.getElementById('installSearchPlugin'));">QBT_TR_HTML(Cancel)QBT_TR[CONTEXT=PluginSourceDlg]</button>
+            <button type="button" id="newPluginOk" onclick="HarmonAI Torrent.InstallSearchPlugin.newPluginOk();">QBT_TR_HTML(Ok)QBT_TR[CONTEXT=PluginSourceDlg]</button>
         </div>
     </div>
 </div>
@@ -28,8 +28,8 @@
 <script>
     "use strict";
 
-    window.qBittorrent ??= {};
-    window.qBittorrent.InstallSearchPlugin ??= (() => {
+    window.HarmonAI Torrent ??= {};
+    window.HarmonAI Torrent.InstallSearchPlugin ??= (() => {
         const exports = () => {
             return {
                 setup: setup,
@@ -49,7 +49,7 @@
 
                         switch (event.target.id) {
                             case "newPluginCancel":
-                                window.qBittorrent.Client.closeWindow(windowEl);
+                                window.HarmonAI Torrent.Client.closeWindow(windowEl);
                                 break;
                             case "newPluginOk":
                             case "newPluginPath":
@@ -77,14 +77,14 @@
                         if (!response.ok)
                             return;
 
-                        window.qBittorrent.Client.closeWindow(document.getElementById("installSearchPlugin"));
+                        window.HarmonAI Torrent.Client.closeWindow(document.getElementById("installSearchPlugin"));
                     });
             }
         };
 
         return exports();
     })();
-    Object.freeze(window.qBittorrent.InstallSearchPlugin);
+    Object.freeze(window.HarmonAI Torrent.InstallSearchPlugin);
 
-    window.qBittorrent.InstallSearchPlugin.setup();
+    window.HarmonAI Torrent.InstallSearchPlugin.setup();
 </script>

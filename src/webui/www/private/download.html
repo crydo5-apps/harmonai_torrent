@@ -16,7 +16,7 @@
                 switch (event.key) {
                     case "Escape":
                         event.preventDefault();
-                        window.parent.qBittorrent.Client.closeFrameWindow(window);
+                        window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                         break;
                 }
             });
@@ -30,7 +30,7 @@
                     document.getElementById("urls").value = urls.join("\n");
             }
 
-            const clientData = window.parent.qBittorrent.ClientData;
+            const clientData = window.parent.HarmonAI Torrent.ClientData;
             const separateDialogCheckbox = document.getElementById("separateDialogPerTorrent");
             separateDialogCheckbox.checked = clientData.get("add_torrent_separate_dialog_per_torrent") ?? false;
             separateDialogCheckbox.addEventListener("change", (e) => {
@@ -60,7 +60,7 @@
                             alert("QBT_TR_JS(Unable to add torrents.)QBT_TR[CONTEXT=HttpServer]");
                         })
                         .finally(() => {
-                            window.parent.qBittorrent.Client.closeFrameWindow(window);
+                            window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                         });
                     return;
                 }
@@ -68,14 +68,14 @@
                 const useSeparateDialogs = separateDialogCheckbox.checked || (urls.length === 1);
                 if (useSeparateDialogs) {
                     for (const url of urls)
-                        window.parent.qBittorrent.Client.createAddTorrentWindow("QBT_TR_JS(Magnet link)QBT_TR[CONTEXT=DownloadFromURLDialog]", url);
+                        window.parent.HarmonAI Torrent.Client.createAddTorrentWindow("QBT_TR_JS(Magnet link)QBT_TR[CONTEXT=DownloadFromURLDialog]", url);
                 }
                 else {
                     const title = "QBT_TR_JS(Add %1 torrents)QBT_TR[CONTEXT=DownloadFromURLDialog]".replace("%1", urls.length);
-                    window.parent.qBittorrent.Client.createAddTorrentWindow(title, urls.join("\n"), undefined, { shared: true });
+                    window.parent.HarmonAI Torrent.Client.createAddTorrentWindow(title, urls.join("\n"), undefined, { shared: true });
                 }
 
-                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
             });
         });
     </script>

@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.Cache ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Cache ??= (() => {
     const exports = () => {
         return {
             buildInfo: new BuildInfoCache(),
@@ -152,4 +152,4 @@ window.qBittorrent.Cache ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Cache);
+Object.freeze(window.HarmonAI Torrent.Cache);

@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2015 The qBittorrent project
+ * Copyright (C) 2015 The HarmonAI Torrent project
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -54,7 +54,7 @@ void StacktraceDialog::setText(const QString &signalName, const QString &stacktr
 
     const QString htmlStr = QStringLiteral(
         "<p align=center><b><font size=7 color=red>"
-        "qBittorrent has crashed"
+        "HarmonAI Torrent has crashed"
         "</font></b></p>"
         "<font size=4><p>"
         "Please file a bug report at "
@@ -63,7 +63,7 @@ void StacktraceDialog::setText(const QString &signalName, const QString &stacktr
         "</p></font>"
         "<br/><hr><br/>"
         "<p align=center><font size=4>"
-        "qBittorrent version: " QBT_VERSION " %1<br/>"
+        "HarmonAI Torrent version: " QBT_VERSION " %1<br/>"
         "Libtorrent version: %2<br/>"
         "Qt version: %3<br/>"
         "Boost version: %4<br/>"

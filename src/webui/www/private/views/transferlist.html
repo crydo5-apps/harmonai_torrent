@@ -14,8 +14,8 @@
 <script>
     "use strict";
 
-    window.qBittorrent ??= {};
-    window.qBittorrent.TransferList ??= (() => {
+    window.HarmonAI Torrent ??= {};
+    window.HarmonAI Torrent.TransferList ??= (() => {
         const exports = () => {
             return {
                 setup: setup,
@@ -24,7 +24,7 @@
         };
 
         // create a context menu
-        const contextMenu = new window.qBittorrent.ContextMenu.TorrentsTableContextMenu({
+        const contextMenu = new window.HarmonAI Torrent.ContextMenu.TorrentsTableContextMenu({
             targets: "#torrentsTableDiv tbody tr",
             menu: "torrentsTableMenu",
             actions: {
@@ -112,7 +112,7 @@
 
         return exports();
     })();
-    Object.freeze(window.qBittorrent.TransferList);
+    Object.freeze(window.HarmonAI Torrent.TransferList);
 
-    window.qBittorrent.TransferList.setup();
+    window.HarmonAI Torrent.TransferList.setup();
 </script>

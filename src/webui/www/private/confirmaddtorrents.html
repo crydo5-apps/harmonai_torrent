@@ -15,7 +15,7 @@
             window.addEventListener("keydown", (event) => {
                 if (event.key === "Escape") {
                     event.preventDefault();
-                    window.parent.qBittorrent.Client.closeFrameWindow(window);
+                    window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
                 }
             });
 
@@ -23,7 +23,7 @@
             const heading = document.getElementById("heading");
             heading.textContent = heading.textContent.replace("%1", count);
 
-            const clientData = window.parent.qBittorrent.ClientData;
+            const clientData = window.parent.HarmonAI Torrent.ClientData;
             const separateDialogCheckbox = document.getElementById("separateDialogPerTorrent");
             separateDialogCheckbox.checked = clientData.get("add_torrent_separate_dialog_per_torrent") ?? false;
             separateDialogCheckbox.addEventListener("change", (e) => {
@@ -32,8 +32,8 @@
 
             document.getElementById("addButton").addEventListener("click", (e) => {
                 e.preventDefault();
-                window.parent.qBittorrent.Client.confirmAddTorrents(separateDialogCheckbox.checked);
-                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                window.parent.HarmonAI Torrent.Client.confirmAddTorrents(separateDialogCheckbox.checked);
+                window.parent.HarmonAI Torrent.Client.closeFrameWindow(window);
             });
         });
     </script>

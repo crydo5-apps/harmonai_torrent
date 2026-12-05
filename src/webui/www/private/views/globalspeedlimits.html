@@ -1,8 +1,8 @@
 <script>
     "use strict";
 
-    window.qBittorrent ??= {};
-    window.qBittorrent.GlobalSpeedLimits ??= (() => {
+    window.HarmonAI Torrent ??= {};
+    window.HarmonAI Torrent.GlobalSpeedLimits ??= (() => {
         const exports = () => {
             return {
                 init: init,
@@ -60,7 +60,7 @@
                         alert("QBT_TR_JS(Failed to set speed limits)QBT_TR[CONTEXT=SpeedLimit]");
 
                     window.parent.updateMainData();
-                    window.parent.qBittorrent.Client.closeWindow(document.getElementById("globalSpeedLimitsPage"));
+                    window.parent.HarmonAI Torrent.Client.closeWindow(document.getElementById("globalSpeedLimitsPage"));
                 });
             });
 
@@ -79,9 +79,9 @@
 
         return exports();
     })();
-    Object.freeze(window.qBittorrent.GlobalSpeedLimits);
+    Object.freeze(window.HarmonAI Torrent.GlobalSpeedLimits);
 
-    window.qBittorrent.GlobalSpeedLimits.init();
+    window.HarmonAI Torrent.GlobalSpeedLimits.init();
 </script>
 
 <style>

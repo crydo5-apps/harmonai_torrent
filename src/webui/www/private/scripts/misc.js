@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.Misc ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Misc ??= (() => {
     const exports = () => {
         return {
             getHost: getHost,
@@ -428,7 +428,7 @@ window.qBittorrent.Misc ??= (() => {
      * @param {string} format
      * @returns {string}
      */
-    const formatDate = (date, format = window.parent.qBittorrent.ClientData.get("date_format")) => {
+    const formatDate = (date, format = window.parent.HarmonAI Torrent.ClientData.get("date_format")) => {
         if ((format === "default") || !Object.hasOwn(DateFormatOptions, format))
             return date.toLocaleString();
 
@@ -542,4 +542,4 @@ window.qBittorrent.Misc ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Misc);
+Object.freeze(window.HarmonAI Torrent.Misc);

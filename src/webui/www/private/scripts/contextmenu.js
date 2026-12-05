@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.ContextMenu ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.ContextMenu ??= (() => {
     const exports = () => {
         return {
             ContextMenu: ContextMenu,
@@ -469,7 +469,7 @@ window.qBittorrent.ContextMenu ??= (() => {
             this.setEnabled("copyInfohash2", thereAreV2Hashes);
 
             const contextTagList = document.getElementById("contextTagList");
-            for (const tag of window.qBittorrent.Client.tagMap.keys()) {
+            for (const tag of window.HarmonAI Torrent.Client.tagMap.keys()) {
                 const checkbox = contextTagList.querySelector(`a[href="#Tag/${CSS.escape(tag)}"] input[type="checkbox"]`);
                 const count = tagCount.get(tag);
                 const hasCount = (count !== undefined);
@@ -479,7 +479,7 @@ window.qBittorrent.ContextMenu ??= (() => {
             }
 
             const contextCategoryList = document.getElementById("contextCategoryList");
-            for (const category of window.qBittorrent.Client.categoryMap.keys()) {
+            for (const category of window.HarmonAI Torrent.Client.categoryMap.keys()) {
                 const categoryIcon = contextCategoryList.querySelector(`a[href$="#Category/${CSS.escape(category)}"] img`);
                 const count = categoryCount.get(category);
                 const isEqual = ((count !== undefined) && (count === selectedRows.length));
@@ -512,7 +512,7 @@ window.qBittorrent.ContextMenu ??= (() => {
             contextCategoryList.appendChild(createMenuItem("QBT_TR_JS(Reset)QBT_TR[CONTEXT=TransferListWidget]", "images/edit-clear.svg", () => torrentSetCategoryFN("")));
 
             const sortedCategories = [...categories.keys()];
-            sortedCategories.sort(window.qBittorrent.Misc.naturalSortCollator.compare);
+            sortedCategories.sort(window.HarmonAI Torrent.Misc.naturalSortCollator.compare);
 
             let first = true;
             for (const categoryName of sortedCategories) {
@@ -562,7 +562,7 @@ window.qBittorrent.ContextMenu ??= (() => {
             contextTagList.appendChild(createMenuItem("QBT_TR_JS(Remove All)QBT_TR[CONTEXT=TransferListWidget]", "images/edit-clear.svg", torrentRemoveAllTagsFN));
 
             const sortedTags = [...tags.keys()];
-            sortedTags.sort(window.qBittorrent.Misc.naturalSortCollator.compare);
+            sortedTags.sort(window.HarmonAI Torrent.Misc.naturalSortCollator.compare);
 
             for (const [i, tagName] of sortedTags.entries()) {
                 const input = document.createElement("input");
@@ -661,7 +661,7 @@ window.qBittorrent.ContextMenu ??= (() => {
 
     class RssFeedContextMenu extends ContextMenu {
         updateMenuItems() {
-            const selectedRows = window.qBittorrent.Rss.rssFeedTable.selectedRowsIds();
+            const selectedRows = window.HarmonAI Torrent.Rss.rssFeedTable.selectedRowsIds();
             this.menu.querySelector("a[href$=newSubscription]").parentNode.classList.add("separator");
             switch (selectedRows.length) {
                 case 0:
@@ -691,7 +691,7 @@ window.qBittorrent.ContextMenu ??= (() => {
                         this.hideItem("updateAll");
                         this.hideItem("copyFeedURL");
                     }
-                    else if (window.qBittorrent.Rss.rssFeedTable.getRow(selectedRows[0]).full_data.dataUid === "") {
+                    else if (window.HarmonAI Torrent.Rss.rssFeedTable.getRow(selectedRows[0]).full_data.dataUid === "") {
                         // menu when single folder selected
                         this.showItem("update");
                         this.showItem("markRead");
@@ -734,7 +734,7 @@ window.qBittorrent.ContextMenu ??= (() => {
 
     class RssArticleContextMenu extends ContextMenu {
         updateMenuItems() {
-            const isMultiSelect = window.qBittorrent.Rss.rssArticleTable.selectedRowsIds().length > 1;
+            const isMultiSelect = window.HarmonAI Torrent.Rss.rssArticleTable.selectedRowsIds().length > 1;
 
             const label = isMultiSelect
                 ? "QBT_TR_JS(Open separate download windows)QBT_TR[CONTEXT=RSSWidget]"
@@ -752,7 +752,7 @@ window.qBittorrent.ContextMenu ??= (() => {
 
     class RssDownloaderRuleContextMenu extends ContextMenu {
         updateMenuItems() {
-            const selectedRows = window.qBittorrent.RssDownloader.rssDownloaderRulesTable.selectedRowsIds();
+            const selectedRows = window.HarmonAI Torrent.RssDownloader.rssDownloaderRulesTable.selectedRowsIds();
             this.showItem("addRule");
             switch (selectedRows.length) {
                 case 0:
@@ -782,4 +782,4 @@ window.qBittorrent.ContextMenu ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.ContextMenu);
+Object.freeze(window.HarmonAI Torrent.ContextMenu);

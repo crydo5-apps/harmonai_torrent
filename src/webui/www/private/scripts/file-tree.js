@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.FileTree ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.FileTree ??= (() => {
     const exports = () => {
         return {
             FilePriority: FilePriority,
@@ -237,4 +237,4 @@ window.qBittorrent.FileTree ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.FileTree);
+Object.freeze(window.HarmonAI Torrent.FileTree);

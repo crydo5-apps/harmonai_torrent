@@ -23,18 +23,18 @@
         dialog.querySelector("span.dialogMessage").textContent = message;
 
         cancelButton.addEventListener("click", (e) => {
-            window.qBittorrent.Client.closeWindow(dialog);
+            window.HarmonAI Torrent.Client.closeWindow(dialog);
         });
         confirmButton.addEventListener("click", (e) => {
             switch (action) {
                 case "rotate":
-                    window.qBittorrent.Preferences.rotateAPIKey();
+                    window.HarmonAI Torrent.Preferences.rotateAPIKey();
                     break;
                 case "delete":
-                    window.qBittorrent.Preferences.deleteAPIKey();
+                    window.HarmonAI Torrent.Preferences.deleteAPIKey();
                     break;
             }
-            window.qBittorrent.Client.closeWindow(dialog);
+            window.HarmonAI Torrent.Client.closeWindow(dialog);
         });
 
         // set tabindex so window element receives keydown events
@@ -48,7 +48,7 @@
                     break;
                 case "Escape":
                     e.stopPropagation();
-                    window.qBittorrent.Client.closeWindow(dialog);
+                    window.HarmonAI Torrent.Client.closeWindow(dialog);
                     break;
             }
         });

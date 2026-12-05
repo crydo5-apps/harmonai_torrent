@@ -25,8 +25,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.Client ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.Client ??= (() => {
     const exports = () => {
         return {
             setup: setup,
@@ -61,7 +61,7 @@ window.qBittorrent.Client ??= (() => {
     let clientDataPromise;
     const setup = () => {
         // fetch various data and store it in memory
-        clientDataPromise = window.qBittorrent.ClientData.fetch([
+        clientDataPromise = window.HarmonAI Torrent.ClientData.fetch([
             "add_new_torrent_dialog_enabled",
             "add_torrent_default_category",
             "add_torrent_separate_dialog_per_torrent",
@@ -88,9 +88,9 @@ window.qBittorrent.Client ??= (() => {
         ]);
 
         cacheAllSettled = Promise.allSettled([
-            window.qBittorrent.Cache.buildInfo.init(),
-            window.qBittorrent.Cache.preferences.init(),
-            window.qBittorrent.Cache.qbtVersion.init(),
+            window.HarmonAI Torrent.Cache.buildInfo.init(),
+            window.HarmonAI Torrent.Cache.preferences.init(),
+            window.HarmonAI Torrent.Cache.qbtVersion.init(),
             clientDataPromise,
         ]);
     };
@@ -123,7 +123,7 @@ window.qBittorrent.Client ??= (() => {
     const getSyncMainDataInterval = () => {
         // Sync at half of the session timeout (in ms), to prevent timing out
         if (document.hidden)
-            return (window.qBittorrent.Cache.preferences.get().web_ui_session_timeout * 1000) / 2;
+            return (window.HarmonAI Torrent.Cache.preferences.get().web_ui_session_timeout * 1000) / 2;
         return customSyncMainDataInterval ? customSyncMainDataInterval : serverSyncMainDataInterval;
     };
 
@@ -138,11 +138,11 @@ window.qBittorrent.Client ??= (() => {
 
     const mainTitle = () => {
         const emDash = "\u2014";
-        const qbtVersion = window.qBittorrent.Cache.qbtVersion.get();
-        let suffix = window.qBittorrent.Cache.preferences.get()["app_instance_name"] || "";
+        const qbtVersion = window.HarmonAI Torrent.Cache.qbtVersion.get();
+        let suffix = window.HarmonAI Torrent.Cache.preferences.get()["app_instance_name"] || "";
         if (suffix.length > 0)
             suffix = ` ${emDash} ${suffix}`;
-        const title = `qBittorrent ${qbtVersion} QBT_TR_JS(WebUI)QBT_TR[CONTEXT=OptionsDialog]${suffix}`;
+        const title = `HarmonAI Torrent ${qbtVersion} QBT_TR_JS(WebUI)QBT_TR[CONTEXT=OptionsDialog]${suffix}`;
         return title;
     };
 
@@ -201,7 +201,7 @@ window.qBittorrent.Client ??= (() => {
         new MochaUI.Window({
             id: id,
             icon: "images/qbittorrent-tray.svg",
-            title: window.qBittorrent.Misc.escapeHtml(title),
+            title: window.HarmonAI Torrent.Misc.escapeHtml(title),
             loadMethod: "iframe",
             contentURL: contentURL.toString(),
             scrollbars: true,
@@ -210,7 +210,7 @@ window.qBittorrent.Client ??= (() => {
             paddingHorizontal: 0,
             width: loadWindowWidth(staticId, shared ? 600 : 980),
             height: loadWindowHeight(staticId, height),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(staticId, id);
             }),
             onContentLoaded: () => {
@@ -308,7 +308,7 @@ window.qBittorrent.Client ??= (() => {
                     return;
                 }
 
-                const clientData = window.qBittorrent.ClientData ?? window.parent.qBittorrent.ClientData;
+                const clientData = window.HarmonAI Torrent.ClientData ?? window.parent.HarmonAI Torrent.ClientData;
                 const addTorrentWindowEnabled = clientData.get("add_new_torrent_dialog_enabled") ?? true;
 
                 const json = await response.json();
@@ -353,14 +353,14 @@ window.qBittorrent.Client ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.Client);
+Object.freeze(window.HarmonAI Torrent.Client);
 
-window.qBittorrent.Client.setup();
+window.HarmonAI Torrent.Client.setup();
 
 // TODO: move global functions/variables into some namespace/scope
-const localPreferences = new window.qBittorrent.LocalPreferences.LocalPreferences();
+const localPreferences = new window.HarmonAI Torrent.LocalPreferences.LocalPreferences();
 
-this.torrentsTable = new window.qBittorrent.DynamicTable.TorrentsTable();
+this.torrentsTable = new window.HarmonAI Torrent.DynamicTable.TorrentsTable();
 
 let updatePropertiesPanel = () => {};
 
@@ -396,7 +396,7 @@ const TRACKERS_WARNING = "82a702c5-210c-412b-829f-97632d7557e9";
 // Map<trackerHost: String, Map<trackerURL: String, torrents: Set>>
 const trackerMap = new Map();
 
-const clientData = window.qBittorrent.ClientData;
+const clientData = window.HarmonAI Torrent.ClientData;
 
 let selectedTracker = localPreferences.get("selected_tracker", TRACKERS_ALL);
 let setTrackerFilter = () => {};
@@ -408,10 +408,10 @@ let toggleFilterDisplay = () => {};
 
 window.addEventListener("DOMContentLoaded", async (event) => {
     // execute this first
-    window.qBittorrent.LocalPreferences.upgrade();
+    window.HarmonAI Torrent.LocalPreferences.upgrade();
 
-    await window.qBittorrent.Client.initializeClientData();
-    window.qBittorrent.ColorScheme.update();
+    await window.HarmonAI Torrent.Client.initializeClientData();
+    window.HarmonAI Torrent.ColorScheme.update();
     document.documentElement.classList.toggle("compact", clientData.get("display_density") === "compact");
 
     useAutoHideZeroStatusFilters = clientData.get("hide_zero_status_filters") === true;
@@ -428,7 +428,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         localPreferences.set("properties_height_rel", properties_height_rel);
     };
 
-    window.addEventListener("resize", window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+    window.addEventListener("resize", window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
         // only save sizes if the columns are visible
         if (!document.getElementById("mainColumn").classList.contains("invisible"))
             saveColumnSizes();
@@ -443,7 +443,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         new MochaUI.Column({
             id: "filtersColumn",
             placement: "left",
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+            onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
                 saveColumnSizes();
             }),
             width: Number(localPreferences.get("filters_width", 210)),
@@ -497,11 +497,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
     const handleFilterSelectionChange = (prevSelectedTorrent, currSelectedTorrent) => {
         // clear properties panels when filter changes (e.g. selected torrent is no longer visible)
         if (prevSelectedTorrent !== currSelectedTorrent) {
-            window.qBittorrent.PropGeneral.clear();
-            window.qBittorrent.PropTrackers.clear();
-            window.qBittorrent.PropPeers.clear();
-            window.qBittorrent.PropWebseeds.clear();
-            window.qBittorrent.PropFiles.clear();
+            window.HarmonAI Torrent.PropGeneral.clear();
+            window.HarmonAI Torrent.PropTrackers.clear();
+            window.HarmonAI Torrent.PropPeers.clear();
+            window.HarmonAI Torrent.PropWebseeds.clear();
+            window.HarmonAI Torrent.PropFiles.clear();
         }
     };
 
@@ -615,9 +615,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         document.getElementById("speedInBrowserTitleBarLink").firstElementChild.style.visibility = "hidden";
 
     // After showing/hiding the toolbar + status bar
-    window.qBittorrent.Client.showSearchEngine((clientData.get("show_search_engine") ?? true) === true);
-    window.qBittorrent.Client.showRssReader((clientData.get("show_rss_reader") ?? true) === true);
-    window.qBittorrent.Client.showLogViewer(clientData.get("show_log_viewer") === true);
+    window.HarmonAI Torrent.Client.showSearchEngine((clientData.get("show_search_engine") ?? true) === true);
+    window.HarmonAI Torrent.Client.showRssReader((clientData.get("show_rss_reader") ?? true) === true);
+    window.HarmonAI Torrent.Client.showLogViewer(clientData.get("show_log_viewer") === true);
 
     // After Show Top Toolbar
     MochaUI.Desktop.setDesktopSize();
@@ -630,7 +630,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             return false;
 
         let removed = false;
-        for (const data of window.qBittorrent.Client.categoryMap.values()) {
+        for (const data of window.HarmonAI Torrent.Client.categoryMap.values()) {
             const deleteResult = data.torrents.delete(hash);
             removed ||= deleteResult;
         }
@@ -648,12 +648,12 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             return true;
         }
 
-        let categoryData = window.qBittorrent.Client.categoryMap.get(category);
+        let categoryData = window.HarmonAI Torrent.Client.categoryMap.get(category);
         if (categoryData === undefined) { // This should not happen
             categoryData = {
                 torrents: new Set()
             };
-            window.qBittorrent.Client.categoryMap.set(category, categoryData);
+            window.HarmonAI Torrent.Client.categoryMap.set(category, categoryData);
         }
 
         if (categoryData.torrents.has(hash))
@@ -669,7 +669,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             return false;
 
         let removed = false;
-        for (const torrents of window.qBittorrent.Client.tagMap.values()) {
+        for (const torrents of window.HarmonAI Torrent.Client.tagMap.values()) {
             const deleteResult = torrents.delete(hash);
             removed ||= deleteResult;
         }
@@ -689,10 +689,10 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         const tags = torrent["tags"].split(", ");
         let added = false;
         for (const tag of tags) {
-            let torrents = window.qBittorrent.Client.tagMap.get(tag);
+            let torrents = window.HarmonAI Torrent.Client.tagMap.get(tag);
             if (torrents === undefined) { // This should not happen
                 torrents = new Set();
-                window.qBittorrent.Client.tagMap.set(tag, torrents);
+                window.HarmonAI Torrent.Client.tagMap.set(tag, torrents);
             }
 
             if (!torrents.has(hash)) {
@@ -731,7 +731,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         updateFilter("moving", "QBT_TR_JS(Moving (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         updateFilter("errored", "QBT_TR_JS(Errored (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         if (useAutoHideZeroStatusFilters && document.getElementById(`${selectedStatus}_filter`).classList.contains("invisible"))
-            window.qBittorrent.Filters.clearStatusFilter();
+            window.HarmonAI Torrent.Filters.clearStatusFilter();
     };
 
     const updateCategoryList = () => {
@@ -785,7 +785,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
 
         const sortedCategories = [];
-        for (const [category, categoryData] of window.qBittorrent.Client.categoryMap) {
+        for (const [category, categoryData] of window.HarmonAI Torrent.Client.categoryMap) {
             sortedCategories.push({
                 categoryName: category,
                 categoryCount: categoryData.torrents.size,
@@ -802,7 +802,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             const rightSegments = right.nameSegments;
 
             for (let i = 0, iMax = Math.min(leftSegments.length, rightSegments.length); i < iMax; ++i) {
-                const compareResult = window.qBittorrent.Misc.naturalSortCollator.compare(
+                const compareResult = window.HarmonAI Torrent.Misc.naturalSortCollator.compare(
                     leftSegments[i], rightSegments[i]);
                 if (compareResult !== 0)
                     return compareResult;
@@ -840,7 +840,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
 
         categoryList.appendChild(categoriesFragment);
-        window.qBittorrent.Filters.categoriesFilterContextMenu.searchAndAddTargets();
+        window.HarmonAI Torrent.Filters.categoriesFilterContextMenu.searchAndAddTargets();
     };
 
     const highlightSelectedCategory = () => {
@@ -883,18 +883,18 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         tagFilterList.appendChild(createLink(TAGS_UNTAGGED, "QBT_TR_JS(Untagged)QBT_TR[CONTEXT=TagFilterModel]", untagged));
 
         const sortedTags = [];
-        for (const [tag, torrents] of window.qBittorrent.Client.tagMap) {
+        for (const [tag, torrents] of window.HarmonAI Torrent.Client.tagMap) {
             sortedTags.push({
                 tagName: tag,
                 tagSize: torrents.size
             });
         }
-        sortedTags.sort((left, right) => window.qBittorrent.Misc.naturalSortCollator.compare(left.tagName, right.tagName));
+        sortedTags.sort((left, right) => window.HarmonAI Torrent.Misc.naturalSortCollator.compare(left.tagName, right.tagName));
 
         for (const { tagName, tagSize } of sortedTags)
             tagFilterList.appendChild(createLink(tagName, tagName, tagSize));
 
-        window.qBittorrent.Filters.tagsFilterContextMenu.searchAndAddTargets();
+        window.HarmonAI Torrent.Filters.tagsFilterContextMenu.searchAndAddTargets();
     };
 
     const highlightSelectedTag = () => {
@@ -974,11 +974,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 trackerCount: uniqueTorrents.size,
             });
         }
-        sortedList.sort((left, right) => window.qBittorrent.Misc.naturalSortCollator.compare(left.trackerHost, right.trackerHost));
+        sortedList.sort((left, right) => window.HarmonAI Torrent.Misc.naturalSortCollator.compare(left.trackerHost, right.trackerHost));
         for (const { trackerHost, trackerCount } of sortedList)
             trackerFilterList.appendChild(createLink(trackerHost, trackerHost, trackerCount));
 
-        window.qBittorrent.Filters.trackersFilterContextMenu.searchAndAddTargets();
+        window.HarmonAI Torrent.Filters.trackersFilterContextMenu.searchAndAddTargets();
     };
 
     const highlightSelectedTracker = () => {
@@ -1048,8 +1048,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                             updateTrackers = true;
                             updateTorrents = true;
                             torrentsTable.clear();
-                            window.qBittorrent.Client.categoryMap.clear();
-                            window.qBittorrent.Client.tagMap.clear();
+                            window.HarmonAI Torrent.Client.categoryMap.clear();
+                            window.HarmonAI Torrent.Client.tagMap.clear();
                             trackerMap.clear();
                         }
                         if (responseJSON["rid"])
@@ -1060,9 +1060,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                                     continue;
 
                                 const responseData = responseJSON["categories"][responseName];
-                                const categoryData = window.qBittorrent.Client.categoryMap.get(responseName);
+                                const categoryData = window.HarmonAI Torrent.Client.categoryMap.get(responseName);
                                 if (categoryData === undefined) {
-                                    window.qBittorrent.Client.categoryMap.set(responseName, {
+                                    window.HarmonAI Torrent.Client.categoryMap.set(responseName, {
                                         savePath: responseData.savePath,
                                         downloadPath: responseData.download_path ?? null,
                                         ratioLimit: responseData.ratio_limit,
@@ -1094,24 +1094,24 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         }
                         if (responseJSON["categories_removed"]) {
                             for (const category of responseJSON["categories_removed"])
-                                window.qBittorrent.Client.categoryMap.delete(category);
+                                window.HarmonAI Torrent.Client.categoryMap.delete(category);
                             updateCategories = true;
                         }
                         if (responseJSON["tags"]) {
                             for (const tag of responseJSON["tags"]) {
-                                if (!window.qBittorrent.Client.tagMap.has(tag))
-                                    window.qBittorrent.Client.tagMap.set(tag, new Set());
+                                if (!window.HarmonAI Torrent.Client.tagMap.has(tag))
+                                    window.HarmonAI Torrent.Client.tagMap.set(tag, new Set());
                             }
                             updateTags = true;
                         }
                         if (responseJSON["tags_removed"]) {
                             for (const tag of responseJSON["tags_removed"])
-                                window.qBittorrent.Client.tagMap.delete(tag);
+                                window.HarmonAI Torrent.Client.tagMap.delete(tag);
                             updateTags = true;
                         }
                         if (responseJSON["trackers"]) {
                             for (const [tracker, torrents] of Object.entries(responseJSON["trackers"])) {
-                                const host = window.qBittorrent.Misc.getHost(tracker);
+                                const host = window.HarmonAI Torrent.Misc.getHost(tracker);
 
                                 let trackerListItem = trackerMap.get(host);
                                 if (trackerListItem === undefined) {
@@ -1125,7 +1125,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         if (responseJSON["trackers_removed"]) {
                             for (let i = 0; i < responseJSON["trackers_removed"].length; ++i) {
                                 const tracker = responseJSON["trackers_removed"][i];
-                                const host = window.qBittorrent.Misc.getHost(tracker);
+                                const host = window.HarmonAI Torrent.Misc.getHost(tracker);
 
                                 const trackerTorrentMap = trackerMap.get(host);
                                 if (trackerTorrentMap !== undefined) {
@@ -1196,11 +1196,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 
                         if (updateCategories) {
                             updateCategoryList();
-                            window.qBittorrent.TransferList.contextMenu.updateCategoriesSubMenu(window.qBittorrent.Client.categoryMap);
+                            window.HarmonAI Torrent.TransferList.contextMenu.updateCategoriesSubMenu(window.HarmonAI Torrent.Client.categoryMap);
                         }
                         if (updateTags) {
                             updateTagList();
-                            window.qBittorrent.TransferList.contextMenu.updateTagsSubMenu(window.qBittorrent.Client.tagMap);
+                            window.HarmonAI Torrent.TransferList.contextMenu.updateTagsSubMenu(window.HarmonAI Torrent.Client.tagMap);
                         }
                         if (updateTrackers)
                             updateTrackerList();
@@ -1211,15 +1211,15 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                     }
 
                     syncRequestInProgress = false;
-                    syncData(window.qBittorrent.Client.getSyncMainDataInterval());
+                    syncData(window.HarmonAI Torrent.Client.getSyncMainDataInterval());
                 },
                 (error) => {
                     const errorDiv = document.getElementById("error_div");
                     if (errorDiv)
-                        errorDiv.textContent = "QBT_TR_JS(qBittorrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
+                        errorDiv.textContent = "QBT_TR_JS(HarmonAI Torrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
                     syncRequestInProgress = false;
                     syncData(document.hidden
-                        ? (window.qBittorrent.Cache.preferences.get().web_ui_session_timeout * 1000) / 2
+                        ? (window.HarmonAI Torrent.Cache.preferences.get().web_ui_session_timeout * 1000) / 2
                         : 2000);
                 });
     };
@@ -1236,22 +1236,22 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         clearTimeout(syncMainDataTimeoutID);
         syncMainDataTimeoutID = -1;
 
-        if (window.qBittorrent.Client.isStopped())
+        if (window.HarmonAI Torrent.Client.isStopped())
             return;
 
         syncMainDataTimeoutID = syncMainData.delay(delay);
     };
 
     const processServerState = () => {
-        let transfer_info = window.qBittorrent.Misc.friendlyUnit(serverState.dl_info_speed, true);
+        let transfer_info = window.HarmonAI Torrent.Misc.friendlyUnit(serverState.dl_info_speed, true);
         if (serverState.dl_rate_limit > 0)
-            transfer_info += ` [${window.qBittorrent.Misc.friendlyUnit(serverState.dl_rate_limit, true)}]`;
-        transfer_info += ` (${window.qBittorrent.Misc.friendlyUnit(serverState.dl_info_data, false)})`;
+            transfer_info += ` [${window.HarmonAI Torrent.Misc.friendlyUnit(serverState.dl_rate_limit, true)}]`;
+        transfer_info += ` (${window.HarmonAI Torrent.Misc.friendlyUnit(serverState.dl_info_data, false)})`;
         document.getElementById("DlInfos").textContent = transfer_info;
-        transfer_info = window.qBittorrent.Misc.friendlyUnit(serverState.up_info_speed, true);
+        transfer_info = window.HarmonAI Torrent.Misc.friendlyUnit(serverState.up_info_speed, true);
         if (serverState.up_rate_limit > 0)
-            transfer_info += ` [${window.qBittorrent.Misc.friendlyUnit(serverState.up_rate_limit, true)}]`;
-        transfer_info += ` (${window.qBittorrent.Misc.friendlyUnit(serverState.up_info_data, false)})`;
+            transfer_info += ` [${window.HarmonAI Torrent.Misc.friendlyUnit(serverState.up_rate_limit, true)}]`;
+        transfer_info += ` (${window.HarmonAI Torrent.Misc.friendlyUnit(serverState.up_info_data, false)})`;
         document.getElementById("UpInfos").textContent = transfer_info;
 
         let titlePrefix = "";
@@ -1260,16 +1260,16 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
         else if (speedInTitle) {
             titlePrefix = "QBT_TR_JS([D: %1, U: %2])QBT_TR[CONTEXT=MainWindow] "
-                .replace("%1", window.qBittorrent.Misc.friendlyUnit(serverState.dl_info_speed, true))
-                .replace("%2", window.qBittorrent.Misc.friendlyUnit(serverState.up_info_speed, true));
+                .replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(serverState.dl_info_speed, true))
+                .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(serverState.up_info_speed, true));
         }
 
-        document.title = titlePrefix + window.qBittorrent.Client.mainTitle();
+        document.title = titlePrefix + window.HarmonAI Torrent.Client.mainTitle();
 
-        document.getElementById("freeSpaceOnDisk").textContent = "QBT_TR_JS(Free space: %1)QBT_TR[CONTEXT=HttpServer]".replace("%1", window.qBittorrent.Misc.friendlyUnit(serverState.free_space_on_disk));
+        document.getElementById("freeSpaceOnDisk").textContent = "QBT_TR_JS(Free space: %1)QBT_TR[CONTEXT=HttpServer]".replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(serverState.free_space_on_disk));
 
         const externalIPsElement = document.getElementById("externalIPs");
-        if (window.qBittorrent.Cache.preferences.get().status_bar_external_ip) {
+        if (window.HarmonAI Torrent.Cache.preferences.get().status_bar_external_ip) {
             const lastExternalAddressV4 = serverState.last_external_address_v4;
             const lastExternalAddressV6 = serverState.last_external_address_v6;
             const hasIPv4Address = lastExternalAddressV4 !== "";
@@ -1291,7 +1291,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
 
         const dhtElement = document.getElementById("DHTNodes");
-        if (window.qBittorrent.Cache.preferences.get().dht) {
+        if (window.HarmonAI Torrent.Cache.preferences.get().dht) {
             dhtElement.textContent = "QBT_TR_JS(DHT: %1 nodes)QBT_TR[CONTEXT=StatusBar]".replace("%1", serverState.dht_nodes);
             dhtElement.classList.remove("invisible");
             dhtElement.previousElementSibling.classList.remove("invisible");
@@ -1302,8 +1302,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
 
         // Statistics dialog
-        window.qBittorrent.Statistics.save(serverState);
-        window.qBittorrent.Statistics.render();
+        window.HarmonAI Torrent.Statistics.save(serverState);
+        window.HarmonAI Torrent.Statistics.render();
 
         switch (serverState.connection_status) {
             case "connected":
@@ -1465,25 +1465,25 @@ window.addEventListener("DOMContentLoaded", async (event) => {
     });
 
     document.getElementById("showSearchEngineLink").addEventListener("click", (e) => {
-        window.qBittorrent.Client.showSearchEngine(!window.qBittorrent.Client.isShowSearchEngine());
-        clientData.set({ show_search_engine: window.qBittorrent.Client.isShowSearchEngine() }).catch(console.error);
+        window.HarmonAI Torrent.Client.showSearchEngine(!window.HarmonAI Torrent.Client.isShowSearchEngine());
+        clientData.set({ show_search_engine: window.HarmonAI Torrent.Client.isShowSearchEngine() }).catch(console.error);
         updateTabDisplay();
     });
 
     document.getElementById("showRssReaderLink").addEventListener("click", (e) => {
-        window.qBittorrent.Client.showRssReader(!window.qBittorrent.Client.isShowRssReader());
-        clientData.set({ show_rss_reader: window.qBittorrent.Client.isShowRssReader() }).catch(console.error);
+        window.HarmonAI Torrent.Client.showRssReader(!window.HarmonAI Torrent.Client.isShowRssReader());
+        clientData.set({ show_rss_reader: window.HarmonAI Torrent.Client.isShowRssReader() }).catch(console.error);
         updateTabDisplay();
     });
 
     document.getElementById("showLogViewerLink").addEventListener("click", (e) => {
-        window.qBittorrent.Client.showLogViewer(!window.qBittorrent.Client.isShowLogViewer());
-        clientData.set({ show_log_viewer: window.qBittorrent.Client.isShowLogViewer() }).catch(console.error);
+        window.HarmonAI Torrent.Client.showLogViewer(!window.HarmonAI Torrent.Client.isShowLogViewer());
+        clientData.set({ show_log_viewer: window.HarmonAI Torrent.Client.isShowLogViewer() }).catch(console.error);
         updateTabDisplay();
     });
 
     const updateTabDisplay = () => {
-        if (window.qBittorrent.Client.isShowRssReader()) {
+        if (window.HarmonAI Torrent.Client.isShowRssReader()) {
             document.getElementById("showRssReaderLink").firstElementChild.style.visibility = "visible";
             document.getElementById("mainWindowTabs").classList.remove("invisible");
             document.getElementById("rssTabLink").classList.remove("invisible");
@@ -1497,7 +1497,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 document.getElementById("transfersTabLink").click();
         }
 
-        if (window.qBittorrent.Client.isShowSearchEngine()) {
+        if (window.HarmonAI Torrent.Client.isShowSearchEngine()) {
             document.getElementById("showSearchEngineLink").firstElementChild.style.visibility = "visible";
             document.getElementById("mainWindowTabs").classList.remove("invisible");
             document.getElementById("searchTabLink").classList.remove("invisible");
@@ -1511,7 +1511,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 document.getElementById("transfersTabLink").click();
         }
 
-        if (window.qBittorrent.Client.isShowLogViewer()) {
+        if (window.HarmonAI Torrent.Client.isShowLogViewer()) {
             document.getElementById("showLogViewerLink").firstElementChild.style.visibility = "visible";
             document.getElementById("mainWindowTabs").classList.remove("invisible");
             document.getElementById("logTabLink").classList.remove("invisible");
@@ -1526,7 +1526,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         }
 
         // display no tabs
-        if (!window.qBittorrent.Client.isShowRssReader() && !window.qBittorrent.Client.isShowSearchEngine() && !window.qBittorrent.Client.isShowLogViewer())
+        if (!window.HarmonAI Torrent.Client.isShowRssReader() && !window.HarmonAI Torrent.Client.isShowSearchEngine() && !window.HarmonAI Torrent.Client.isShowLogViewer())
             document.getElementById("mainWindowTabs").classList.add("invisible");
     };
 
@@ -1576,7 +1576,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             }
 
             if (!searchTabInitialized) {
-                window.qBittorrent.Search.init();
+                window.HarmonAI Torrent.Search.init();
                 searchTabInitialized = true;
             }
 
@@ -1610,11 +1610,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             }
 
             if (!rssTabInitialized) {
-                window.qBittorrent.Rss.init();
+                window.HarmonAI Torrent.Rss.init();
                 rssTabInitialized = true;
             }
             else {
-                window.qBittorrent.Rss.load();
+                window.HarmonAI Torrent.Rss.load();
             }
 
             document.getElementById("rssTabColumn").classList.remove("invisible");
@@ -1629,7 +1629,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 
     const hideRssTab = () => {
         document.getElementById("rssTabColumn").classList.add("invisible");
-        window.qBittorrent.Rss && window.qBittorrent.Rss.unload();
+        window.HarmonAI Torrent.Rss && window.HarmonAI Torrent.Rss.unload();
         MochaUI.Desktop.setDesktopSize();
     };
 
@@ -1648,11 +1648,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             }
 
             if (!logTabInitialized) {
-                window.qBittorrent.Log.init();
+                window.HarmonAI Torrent.Log.init();
                 logTabInitialized = true;
             }
             else {
-                window.qBittorrent.Log.load();
+                window.HarmonAI Torrent.Log.load();
             }
 
             document.getElementById("logTabColumn").classList.remove("invisible");
@@ -1668,7 +1668,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
     const hideLogTab = () => {
         document.getElementById("logTabColumn").classList.add("invisible");
         MochaUI.Desktop.setDesktopSize();
-        window.qBittorrent.Log && window.qBittorrent.Log.unload();
+        window.HarmonAI Torrent.Log && window.HarmonAI Torrent.Log.unload();
     };
 
     const addSearchPanel = () => {
@@ -1743,11 +1743,11 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 MochaUI.initializeTabs("panelTabs");
 
                 document.getElementById("logMessageLink").addEventListener("click", (e) => {
-                    window.qBittorrent.Log.setCurrentTab("main");
+                    window.HarmonAI Torrent.Log.setCurrentTab("main");
                 });
 
                 document.getElementById("logPeerLink").addEventListener("click", (e) => {
-                    window.qBittorrent.Log.setCurrentTab("peer");
+                    window.HarmonAI Torrent.Log.setCurrentTab("peer");
                 });
             },
             collapsible: false,
@@ -1786,7 +1786,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             updateMainData();
         },
         column: "mainColumn",
-        onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
+        onResize: window.HarmonAI Torrent.Misc.createDebounceHandler(500, (e) => {
             const isHidden = (Number.parseInt(document.getElementById("propertiesPanel").style.height, 10) === 0);
             if (!isHidden)
                 saveColumnSizes();
@@ -1820,19 +1820,19 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 updatePropertiesPanel = () => {
                     switch (localPreferences.get("selected_properties_tab")) {
                         case "propGeneralLink":
-                            window.qBittorrent.PropGeneral.updateData();
+                            window.HarmonAI Torrent.PropGeneral.updateData();
                             break;
                         case "propTrackersLink":
-                            window.qBittorrent.PropTrackers.updateData();
+                            window.HarmonAI Torrent.PropTrackers.updateData();
                             break;
                         case "propPeersLink":
-                            window.qBittorrent.PropPeers.updateData();
+                            window.HarmonAI Torrent.PropPeers.updateData();
                             break;
                         case "propWebSeedsLink":
-                            window.qBittorrent.PropWebseeds.updateData();
+                            window.HarmonAI Torrent.PropWebseeds.updateData();
                             break;
                         case "propFilesLink":
-                            window.qBittorrent.PropFiles.updateData();
+                            window.HarmonAI Torrent.PropFiles.updateData();
                             break;
                     }
                 };
@@ -1910,7 +1910,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         torrentsFilterInputTimer = setTimeout(() => {
             torrentsFilterInputTimer = -1;
             torrentsTable.updateTable();
-        }, window.qBittorrent.Misc.FILTER_INPUT_DELAY);
+        }, window.HarmonAI Torrent.Misc.FILTER_INPUT_DELAY);
     });
 
     const torrentsFilterRegexBox = document.getElementById("torrentsFilterRegexBox");
@@ -1954,7 +1954,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         return;
                 }
 
-                window.qBittorrent.Client.uploadTorrentFiles(droppedFiles);
+                window.HarmonAI Torrent.Client.uploadTorrentFiles(droppedFiles);
             }
 
             const droppedText = ev.dataTransfer.getData("text");
@@ -1973,7 +1973,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                     });
 
                 for (const url of urls)
-                    qBittorrent.Client.createAddTorrentWindow(url, url);
+                    HarmonAI Torrent.Client.createAddTorrentWindow(url, url);
             }
         });
     };
@@ -2081,7 +2081,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 
         switch (localPreferences.get("selected_window_tab")) {
             case "log":
-                window.qBittorrent.Log.load();
+                window.HarmonAI Torrent.Log.load();
                 break;
             case "transfers":
                 syncData(100);
@@ -2092,21 +2092,21 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 });
 
 window.addEventListener("load", async (event) => {
-    await window.qBittorrent.Client.initializeCaches();
+    await window.HarmonAI Torrent.Client.initializeCaches();
 
     // switch to previously used tab
     const previouslyUsedTab = localPreferences.get("selected_window_tab", "transfers");
     switch (previouslyUsedTab) {
         case "search":
-            if (window.qBittorrent.Client.isShowSearchEngine())
+            if (window.HarmonAI Torrent.Client.isShowSearchEngine())
                 document.getElementById("searchTabLink").click();
             break;
         case "rss":
-            if (window.qBittorrent.Client.isShowRssReader())
+            if (window.HarmonAI Torrent.Client.isShowRssReader())
                 document.getElementById("rssTabLink").click();
             break;
         case "log":
-            if (window.qBittorrent.Client.isShowLogViewer())
+            if (window.HarmonAI Torrent.Client.isShowLogViewer())
                 document.getElementById("logTabLink").click();
             break;
         case "transfers":

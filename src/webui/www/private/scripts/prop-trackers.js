@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.PropTrackers ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.PropTrackers ??= (() => {
     const exports = () => {
         return {
             editTracker: editTrackerFN,
@@ -40,7 +40,7 @@ window.qBittorrent.PropTrackers ??= (() => {
 
     let current_hash = "";
 
-    const torrentTrackersTable = new window.qBittorrent.DynamicTable.TorrentTrackersTable();
+    const torrentTrackersTable = new window.HarmonAI Torrent.DynamicTable.TorrentTrackersTable();
     let loadTrackersDataTimer = -1;
 
     const trackerStatusText = (tracker) => {
@@ -156,7 +156,7 @@ window.qBittorrent.PropTrackers ??= (() => {
             })
             .finally(() => {
                 clearTimeout(loadTrackersDataTimer);
-                loadTrackersDataTimer = loadTrackersData.delay(window.qBittorrent.Client.getSyncMainDataInterval());
+                loadTrackersDataTimer = loadTrackersData.delay(window.HarmonAI Torrent.Client.getSyncMainDataInterval());
             });
     };
 
@@ -166,7 +166,7 @@ window.qBittorrent.PropTrackers ??= (() => {
         loadTrackersData();
     };
 
-    const torrentTrackersContextMenu = new window.qBittorrent.ContextMenu.ContextMenu({
+    const torrentTrackersContextMenu = new window.HarmonAI Torrent.ContextMenu.ContextMenu({
         targets: "#torrentTrackersTableDiv",
         menu: "torrentTrackersMenu",
         actions: {
@@ -244,7 +244,7 @@ window.qBittorrent.PropTrackers ??= (() => {
             closable: true,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 260,
             onCloseComplete: () => {
                 updateData();
@@ -277,7 +277,7 @@ window.qBittorrent.PropTrackers ??= (() => {
             closable: true,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
             height: 200,
             onCloseComplete: () => {
                 updateData();
@@ -343,4 +343,4 @@ window.qBittorrent.PropTrackers ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.PropTrackers);
+Object.freeze(window.HarmonAI Torrent.PropTrackers);

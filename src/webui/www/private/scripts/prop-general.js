@@ -28,8 +28,8 @@
 
 "use strict";
 
-window.qBittorrent ??= {};
-window.qBittorrent.PropGeneral ??= (() => {
+window.HarmonAI Torrent ??= {};
+window.HarmonAI Torrent.PropGeneral ??= (() => {
     const exports = () => {
         return {
             updateData: updateData,
@@ -37,12 +37,12 @@ window.qBittorrent.PropGeneral ??= (() => {
         };
     };
 
-    const piecesBar = new window.qBittorrent.PiecesBar.PiecesBar([], {
+    const piecesBar = new window.HarmonAI Torrent.PiecesBar.PiecesBar([], {
         height: 18
     });
     document.getElementById("progress").appendChild(piecesBar);
 
-    const availabilityBar = new window.qBittorrent.PiecesBar.AvailabilityBar({
+    const availabilityBar = new window.HarmonAI Torrent.PiecesBar.AvailabilityBar({
         height: 18
     });
     document.getElementById("availability").appendChild(availabilityBar);
@@ -108,7 +108,7 @@ window.qBittorrent.PropGeneral ??= (() => {
             })
             .then(async (response) => {
                 if (!response.ok) {
-                    document.getElementById("error_div").textContent = "QBT_TR_JS(qBittorrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
+                    document.getElementById("error_div").textContent = "QBT_TR_JS(HarmonAI Torrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
                     clearTimeout(loadTorrentDataTimer);
                     loadTorrentDataTimer = loadTorrentData.delay(10000);
                     return;
@@ -120,19 +120,19 @@ window.qBittorrent.PropGeneral ??= (() => {
                 if (data) {
                     // Update Torrent data
 
-                    document.getElementById("progressPercentage").textContent = window.qBittorrent.Misc.friendlyPercentage(data.progress);
+                    document.getElementById("progressPercentage").textContent = window.HarmonAI Torrent.Misc.friendlyPercentage(data.progress);
 
-                    const avgAvailability = (data.availability >= 0) ? window.qBittorrent.Misc.toFixedPointString(data.availability, 3) : "";
+                    const avgAvailability = (data.availability >= 0) ? window.HarmonAI Torrent.Misc.toFixedPointString(data.availability, 3) : "";
                     document.getElementById("averageAvailability").textContent = avgAvailability;
 
                     const timeElapsed = (data.seeding_time > 0)
                         ? "QBT_TR_JS(%1 (seeded for %2))QBT_TR[CONTEXT=PropertiesWidget]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyDuration(data.time_elapsed))
-                        .replace("%2", window.qBittorrent.Misc.friendlyDuration(data.seeding_time))
-                        : window.qBittorrent.Misc.friendlyDuration(data.time_elapsed);
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyDuration(data.time_elapsed))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyDuration(data.seeding_time))
+                        : window.HarmonAI Torrent.Misc.friendlyDuration(data.time_elapsed);
                     document.getElementById("time_elapsed").textContent = timeElapsed;
 
-                    document.getElementById("eta").textContent = window.qBittorrent.Misc.friendlyDuration(data.eta, window.qBittorrent.Misc.MAX_ETA, window.qBittorrent.Misc.TIME_RESOLUTION.Seconds);
+                    document.getElementById("eta").textContent = window.HarmonAI Torrent.Misc.friendlyDuration(data.eta, window.HarmonAI Torrent.Misc.MAX_ETA, window.HarmonAI Torrent.Misc.TIME_RESOLUTION.Seconds);
 
                     const nbConnections = "QBT_TR_JS(%1 (%2 max))QBT_TR[CONTEXT=PropertiesWidget]"
                         .replace("%1", data.nb_connections)
@@ -140,36 +140,36 @@ window.qBittorrent.PropGeneral ??= (() => {
                     document.getElementById("nb_connections").textContent = nbConnections;
 
                     const totalDownloaded = "QBT_TR_JS(%1 (%2 this session))QBT_TR[CONTEXT=PropertiesWidget]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyUnit(data.total_downloaded))
-                        .replace("%2", window.qBittorrent.Misc.friendlyUnit(data.total_downloaded_session));
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(data.total_downloaded))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(data.total_downloaded_session));
                     document.getElementById("total_downloaded").textContent = totalDownloaded;
 
                     const totalUploaded = "QBT_TR_JS(%1 (%2 this session))QBT_TR[CONTEXT=PropertiesWidget]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyUnit(data.total_uploaded))
-                        .replace("%2", window.qBittorrent.Misc.friendlyUnit(data.total_uploaded_session));
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(data.total_uploaded))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(data.total_uploaded_session));
                     document.getElementById("total_uploaded").textContent = totalUploaded;
 
                     const dlSpeed = "QBT_TR_JS(%1 (%2 avg.))QBT_TR[CONTEXT=PropertiesWidget]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyUnit(data.dl_speed, true))
-                        .replace("%2", window.qBittorrent.Misc.friendlyUnit(data.dl_speed_avg, true));
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(data.dl_speed, true))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(data.dl_speed_avg, true));
                     document.getElementById("dl_speed").textContent = dlSpeed;
 
                     const upSpeed = "QBT_TR_JS(%1 (%2 avg.))QBT_TR[CONTEXT=PropertiesWidget]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyUnit(data.up_speed, true))
-                        .replace("%2", window.qBittorrent.Misc.friendlyUnit(data.up_speed_avg, true));
+                        .replace("%1", window.HarmonAI Torrent.Misc.friendlyUnit(data.up_speed, true))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(data.up_speed_avg, true));
                     document.getElementById("up_speed").textContent = upSpeed;
 
                     const dlLimit = (data.dl_limit === -1)
                         ? "∞"
-                        : window.qBittorrent.Misc.friendlyUnit(data.dl_limit, true);
+                        : window.HarmonAI Torrent.Misc.friendlyUnit(data.dl_limit, true);
                     document.getElementById("dl_limit").textContent = dlLimit;
 
                     const upLimit = (data.up_limit === -1)
                         ? "∞"
-                        : window.qBittorrent.Misc.friendlyUnit(data.up_limit, true);
+                        : window.HarmonAI Torrent.Misc.friendlyUnit(data.up_limit, true);
                     document.getElementById("up_limit").textContent = upLimit;
 
-                    document.getElementById("total_wasted").textContent = window.qBittorrent.Misc.friendlyUnit(data.total_wasted);
+                    document.getElementById("total_wasted").textContent = window.HarmonAI Torrent.Misc.friendlyUnit(data.total_wasted);
 
                     const seeds = "QBT_TR_JS(%1 (%2 total))QBT_TR[CONTEXT=PropertiesWidget]"
                         .replace("%1", data.seeds)
@@ -185,20 +185,20 @@ window.qBittorrent.PropGeneral ??= (() => {
 
                     document.getElementById("popularity").textContent = data.popularity.toFixed(2);
 
-                    document.getElementById("reannounce").textContent = window.qBittorrent.Misc.friendlyDuration(data.reannounce);
+                    document.getElementById("reannounce").textContent = window.HarmonAI Torrent.Misc.friendlyDuration(data.reannounce);
 
                     const lastSeen = (data.last_seen >= 0)
-                        ? window.qBittorrent.Misc.formatDate(new Date(data.last_seen * 1000))
+                        ? window.HarmonAI Torrent.Misc.formatDate(new Date(data.last_seen * 1000))
                         : "QBT_TR_JS(Never)QBT_TR[CONTEXT=PropertiesWidget]";
                     document.getElementById("last_seen").textContent = lastSeen;
 
-                    const totalSize = (data.total_size >= 0) ? window.qBittorrent.Misc.friendlyUnit(data.total_size) : "";
+                    const totalSize = (data.total_size >= 0) ? window.HarmonAI Torrent.Misc.friendlyUnit(data.total_size) : "";
                     document.getElementById("total_size").textContent = totalSize;
 
                     const pieces = (data.pieces_num >= 0)
                         ? "QBT_TR_JS(%1 x %2 (have %3))QBT_TR[CONTEXT=PropertiesWidget]"
                         .replace("%1", data.pieces_num)
-                        .replace("%2", window.qBittorrent.Misc.friendlyUnit(data.piece_size))
+                        .replace("%2", window.HarmonAI Torrent.Misc.friendlyUnit(data.piece_size))
                         .replace("%3", data.pieces_have)
                         : "";
                     document.getElementById("pieces").textContent = pieces;
@@ -206,17 +206,17 @@ window.qBittorrent.PropGeneral ??= (() => {
                     document.getElementById("created_by").textContent = data.created_by;
 
                     const additionDate = (data.addition_date >= 0)
-                        ? window.qBittorrent.Misc.formatDate(new Date(data.addition_date * 1000))
+                        ? window.HarmonAI Torrent.Misc.formatDate(new Date(data.addition_date * 1000))
                         : "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=HttpServer]";
                     document.getElementById("addition_date").textContent = additionDate;
 
                     const completionDate = (data.completion_date >= 0)
-                        ? window.qBittorrent.Misc.formatDate(new Date(data.completion_date * 1000))
+                        ? window.HarmonAI Torrent.Misc.formatDate(new Date(data.completion_date * 1000))
                         : "";
                     document.getElementById("completion_date").textContent = completionDate;
 
                     const creationDate = (data.creation_date >= 0)
-                        ? window.qBittorrent.Misc.formatDate(new Date(data.creation_date * 1000))
+                        ? window.HarmonAI Torrent.Misc.formatDate(new Date(data.creation_date * 1000))
                         : "";
                     document.getElementById("creation_date").textContent = creationDate;
 
@@ -232,7 +232,7 @@ window.qBittorrent.PropGeneral ??= (() => {
 
                     document.getElementById("save_path").textContent = data.save_path;
 
-                    document.getElementById("comment").innerHTML = window.qBittorrent.Misc.parseHtmlLinks(window.qBittorrent.Misc.escapeHtml(data.comment));
+                    document.getElementById("comment").innerHTML = window.HarmonAI Torrent.Misc.parseHtmlLinks(window.HarmonAI Torrent.Misc.escapeHtml(data.comment));
 
                     document.getElementById("private").textContent = (data.has_metadata
                         ? (data.private
@@ -259,7 +259,7 @@ window.qBittorrent.PropGeneral ??= (() => {
             }, (error) => {
                 console.error(error);
 
-                document.getElementById("error_div").textContent = "QBT_TR_JS(qBittorrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
+                document.getElementById("error_div").textContent = "QBT_TR_JS(HarmonAI Torrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
                 clearTimeout(loadTorrentDataTimer);
                 loadTorrentDataTimer = loadTorrentData.delay(10000);
             });
@@ -274,7 +274,7 @@ window.qBittorrent.PropGeneral ??= (() => {
             })
             .then(async (response) => {
                 if (!response.ok) {
-                    document.getElementById("error_div").textContent = "QBT_TR_JS(qBittorrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
+                    document.getElementById("error_div").textContent = "QBT_TR_JS(HarmonAI Torrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
                     clearTimeout(loadTorrentDataTimer);
                     loadTorrentDataTimer = loadTorrentData.delay(10000);
                     return;
@@ -293,7 +293,7 @@ window.qBittorrent.PropGeneral ??= (() => {
             }, (error) => {
                 console.error(error);
 
-                document.getElementById("error_div").textContent = "QBT_TR_JS(qBittorrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
+                document.getElementById("error_div").textContent = "QBT_TR_JS(HarmonAI Torrent client is not reachable)QBT_TR[CONTEXT=HttpServer]";
                 clearTimeout(loadTorrentDataTimer);
                 loadTorrentDataTimer = loadTorrentData.delay(10000);
             });
@@ -330,4 +330,4 @@ window.qBittorrent.PropGeneral ??= (() => {
 
     return exports();
 })();
-Object.freeze(window.qBittorrent.PropGeneral);
+Object.freeze(window.HarmonAI Torrent.PropGeneral);

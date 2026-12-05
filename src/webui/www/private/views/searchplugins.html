@@ -54,9 +54,9 @@
     <span>QBT_TR_HTML(Warning: Be sure to comply with your country's copyright laws when downloading torrents from any of these search engines.)QBT_TR[CONTEXT=PluginSelectDlg]</span>
     <span style="font-style: italic;">QBT_TR_HTML(You can get new search engine plugins here:)QBT_TR[CONTEXT=PluginSelectDlg] <a href="https://plugins.qbittorrent.org" target="_blank">https://plugins.qbittorrent.org</a></span>
     <div style="width: 100%; margin-top: 10px;">
-        <button type="button" style="width: 33%; line-height: 1.4em;" onclick="qBittorrent.SearchPlugins.installPlugin();">QBT_TR_HTML(Install new plugin)QBT_TR[CONTEXT=PluginSelectDlg]</button>
-        <button type="button" style="width: 33%; line-height: 1.4em;" onclick="qBittorrent.SearchPlugins.checkForUpdates();">QBT_TR_HTML(Check for updates)QBT_TR[CONTEXT=PluginSelectDlg]</button>
-        <button type="button" style="width: 32%; line-height: 1.4em;" onclick="window.qBittorrent.Client.closeWindow(document.getElementById('searchPlugins'));">QBT_TR_HTML(Close)QBT_TR[CONTEXT=PluginSelectDlg]</button>
+        <button type="button" style="width: 33%; line-height: 1.4em;" onclick="HarmonAI Torrent.SearchPlugins.installPlugin();">QBT_TR_HTML(Install new plugin)QBT_TR[CONTEXT=PluginSelectDlg]</button>
+        <button type="button" style="width: 33%; line-height: 1.4em;" onclick="HarmonAI Torrent.SearchPlugins.checkForUpdates();">QBT_TR_HTML(Check for updates)QBT_TR[CONTEXT=PluginSelectDlg]</button>
+        <button type="button" style="width: 32%; line-height: 1.4em;" onclick="window.HarmonAI Torrent.Client.closeWindow(document.getElementById('searchPlugins'));">QBT_TR_HTML(Close)QBT_TR[CONTEXT=PluginSelectDlg]</button>
     </div>
 </div>
 
@@ -68,8 +68,8 @@
 <script>
     "use strict";
 
-    window.qBittorrent ??= {};
-    window.qBittorrent.SearchPlugins ??= (() => {
+    window.HarmonAI Torrent ??= {};
+    window.HarmonAI Torrent.SearchPlugins ??= (() => {
         const exports = () => {
             return {
                 setup: setup,
@@ -83,8 +83,8 @@
         let searchPluginsTableContextMenu;
 
         const setup = () => {
-            searchPluginsTable = new window.qBittorrent.DynamicTable.SearchPluginsTable();
-            searchPluginsTableContextMenu = new window.qBittorrent.ContextMenu.SearchPluginsTableContextMenu({
+            searchPluginsTable = new window.HarmonAI Torrent.DynamicTable.SearchPluginsTable();
+            searchPluginsTableContextMenu = new window.HarmonAI Torrent.ContextMenu.SearchPluginsTableContextMenu({
                 targets: "#searchPluginsTableDiv tbody tr",
                 menu: "searchPluginsTableMenu",
                 actions: {
@@ -111,7 +111,7 @@
                 maximizable: false,
                 paddingVertical: 0,
                 paddingHorizontal: 0,
-                width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+                width: window.HarmonAI Torrent.Dialog.limitWidthToViewport(500),
                 height: 120
             });
         };
@@ -129,7 +129,7 @@
             const plugins = searchPluginsTable.selectedRowsIds();
             let enable = true;
             if (plugins && plugins.length)
-                enable = !window.qBittorrent.Search.getPlugin(plugins[0]).enabled;
+                enable = !window.HarmonAI Torrent.Search.getPlugin(plugins[0]).enabled;
 
             fetch("api/v2/search/enablePlugin", {
                 method: "POST",
@@ -149,12 +149,12 @@
         const updateTable = () => {
             // remove old rows from the table
             for (const oldPlugin of searchPluginsTable.getRowIds()) {
-                const found = window.qBittorrent.Search.searchPlugins.some(plugin => (plugin.name === oldPlugin));
+                const found = window.HarmonAI Torrent.Search.searchPlugins.some(plugin => (plugin.name === oldPlugin));
                 if (!found)
                     searchPluginsTable.removeRow(oldPlugin);
             }
 
-            for (const plugin of window.qBittorrent.Search.searchPlugins) {
+            for (const plugin of window.HarmonAI Torrent.Search.searchPlugins) {
                 plugin.rowId = plugin.name;
                 searchPluginsTable.updateRowData(plugin);
             }
@@ -164,7 +164,7 @@
 
         return exports();
     })();
-    Object.freeze(window.qBittorrent.SearchPlugins);
+    Object.freeze(window.HarmonAI Torrent.SearchPlugins);
 
-    window.qBittorrent.SearchPlugins.setup();
+    window.HarmonAI Torrent.SearchPlugins.setup();
 </script>
