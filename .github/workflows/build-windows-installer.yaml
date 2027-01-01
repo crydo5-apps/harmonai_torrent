@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup devcmd
         uses: TheMrMilchmann/setup-msvc-dev@v4
@@ -169,7 +169,7 @@ jobs:
           move "dist/windows/harmonai-torrent_*_setup.exe" "harmonai-torrent_Windows-${{ env.arch }}-setup.exe"
 
       - name: Upload installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: harmonai-torrent-windows-installer
           path: harmonai-torrent_Windows-${{ env.arch }}-setup.exe
